@@ -9,696 +9,582 @@
 <meta property="og:description" content="Sitio web, agente de IA en WhatsApp y CRM conectados, hechos a la medida de tu negocio.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://proyect.onlinefreedom.site/">
-<meta name="theme-color" content="#060D17">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#07050d">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#060D17;color-scheme:dark}
-a{color:#22D3A6}a:hover{color:#5EEAC8}
-summary::-webkit-details-marker{display:none}
-details[open] .sign{transform:rotate(45deg)}
-.sign{transition:transform .2s}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #22D3A6;outline-offset:2px}
-@media (max-width:720px){header nav{display:none!important}}
-
-
-@media (max-width:560px){.solo-pc{display:none}}
-@media (max-width:720px){header#top a[href="#contacto"]{display:none}}
-/* ===== Portada con fondo ===== */
-.hero-band{position:relative;overflow:hidden;background:#071223;color:#FFFFFF}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 85% 75% at 60% 35%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 85% 75% at 60% 35%,#000 35%,transparent 100%)}
-.hero-glow{position:absolute;border-radius:50%;pointer-events:none}
-.hero-glow.uno{width:760px;height:760px;right:-160px;top:-260px;background:radial-gradient(circle,rgba(34,211,166,.30),transparent 62%);animation:brilla 9s ease-in-out infinite alternate}
-.hero-glow.dos{width:620px;height:620px;left:-240px;bottom:-320px;background:radial-gradient(circle,rgba(56,140,255,.20),transparent 62%);animation:brilla 11s ease-in-out infinite alternate-reverse}
-@keyframes brilla{from{transform:translate3d(0,0,0) scale(1);opacity:.85}to{transform:translate3d(-40px,30px,0) scale(1.08);opacity:1}}
-.grad{background:linear-gradient(90deg,#22D3A6 0%,#6FE3F5 60%,#22D3A6 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fluye 6s linear infinite}
-@keyframes fluye{to{background-position:200% center}}
-.rota{color:#22D3A6;display:inline-block;transition:opacity .35s,transform .35s}
-.rota.sale{opacity:0;transform:translateY(-10px)}
-.flota{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;background:#0F1E33;color:#F1F5F4;border:1px solid #263750;font-size:14px;font-weight:600;padding:10px 14px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.30);animation:flota 5s ease-in-out infinite}
-.flota.f1{left:-34px;top:-22px}
-.flota.f2{right:-28px;bottom:-22px;animation-delay:-2.5s}
-@keyframes flota{50%{transform:translateY(-10px)}}
-@media (max-width:1100px){.flota.f1{left:-8px}.flota.f2{right:-8px}}
-@media (max-width:520px){.flota{display:none}}
-#chatWrap{will-change:transform}
-#chat{color:#E9EDEF}
-/* ===== Efectos (mismos de las plantillas) ===== */
-header#top{transition:box-shadow .3s, background .3s}
-header#top{-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
-header#top.solid{box-shadow:0 10px 30px rgba(0,0,0,.45);background:rgba(6,13,23,.88)!important}
-a[style*="border-radius: 12px"],a[style*="border-radius: 10px"],button[type=submit]{transition:transform .2s, box-shadow .2s, background .2s}
-a[style*="border-radius: 12px"]:hover,a[style*="border-radius: 10px"]:hover,button[type=submit]:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(10,22,38,.14)}
-.lift{transition:transform .25s, box-shadow .25s}
-.lift:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,166,.35)}
-.lift svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.lift:hover svg{transform:scale(1.12) rotate(-4deg)}
-.late{animation:late 1.6s ease-in-out infinite}
-@keyframes late{50%{opacity:.25}}
-.hero > div:first-child > *{animation:sube .8s cubic-bezier(.2,.7,.2,1) both}
-.hero > div:first-child > *:nth-child(2){animation-delay:.08s}
-.hero > div:first-child > *:nth-child(3){animation-delay:.16s}
-.hero > div:first-child > *:nth-child(4){animation-delay:.24s}
-.hero > div:first-child > *:nth-child(5){animation-delay:.32s}
-#chat{animation:sube 1s .2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes sube{from{opacity:0;transform:translateY(22px)}}
-.js-reveal .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
-.js-reveal .rv.in{opacity:1;transform:none}
-/* conversacion animada */
-.chat-anim .msg{opacity:0;transform:translateY(10px) scale(.98);transition:opacity .35s, transform .35s cubic-bezier(.2,.7,.2,1)}
-.chat-anim .msg.ver{opacity:1;transform:none}
-.chat-anim .msg.oculto{display:none}
-.escribe{align-self:flex-start;background:#202C33;padding:12px 14px;border-radius:14px 14px 14px 4px;display:inline-flex;gap:4px}
-.escribe i{width:7px;height:7px;border-radius:50%;background:#8696A0;animation:punto 1s infinite}
-.escribe i:nth-child(2){animation-delay:.15s}.escribe i:nth-child(3){animation-delay:.3s}
-@keyframes punto{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.replay{background:none;border:0;padding:0;font:inherit;color:#22D3A6;text-decoration:underline;cursor:pointer}
-/* barra de contacto en celular */
-.barra-movil{display:none}
-@media (max-width:720px){
-  .barra-movil{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:25;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1);background:#0B1628;border-top:1px solid #1B2A40;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-  .barra-movil a{min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
-  .flotante{display:none!important}
-  .barra-movil.ver{transform:none}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.js-reveal .rv,.chat-anim .msg{opacity:1!important;transform:none!important}.grad{color:#22D3A6;-webkit-text-fill-color:#22D3A6}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #F1F5F4; background: #060D17; line-height: 1.55; font-size: 17px; position: relative">
+<div class="noise" aria-hidden="true"></div>
 
-<!-- Encabezado -->
-<header id="top" style="position: sticky; top: 0; z-index: 10; background: rgba(6,13,23,0.62); border-bottom: 1px solid #1B2A40">
-<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#inicio" aria-label="Onlinefreedom, inicio" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #F1F5F4">
-<svg width="40" height="40" viewBox="-1 0 86 100" aria-hidden="true"><circle cx="42" cy="50" r="40" fill="none" stroke="#22D3A6" stroke-width="6" opacity="0.4"></circle><circle cx="53" cy="50" r="26" fill="none" stroke="#22D3A6" stroke-width="6" opacity="0.7"></circle><circle cx="61" cy="50" r="13" fill="none" stroke="#22D3A6" stroke-width="6"></circle><circle cx="66" cy="50" r="5" fill="#22D3A6"></circle></svg>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.03em; font-weight: 500; color: #F1F5F4">online<span style="font-weight: 700; color: #22D3A6">freedom</span></span>
-</a>
-<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500">
-<a href="#servicios" style="color: #C4CFCC; text-decoration: none; padding: 10px 0">Servicios</a>
-<a href="#metodo" style="color: #C4CFCC; text-decoration: none; padding: 10px 0">Cómo trabajo</a>
-<a href="#casos" style="color: #C4CFCC; text-decoration: none; padding: 10px 0">Casos</a>
-<a href="#paquetes" style="color: #C4CFCC; text-decoration: none; padding: 10px 0">Paquetes</a>
-<a href="#preguntas" style="color: #C4CFCC; text-decoration: none; padding: 10px 0">Preguntas</a>
-</nav>
-<a href="#contacto" style="background: #22D3A6; color: #06231C; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 10px">Quiero mi prueba gratis</a>
-</div>
+<a class="skip" href="#servicios">Saltar al contenido</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Onlinefreedom, inicio">
+      <img class="brand-mark" src="assets/logo.svg" alt="" width="30" height="35">
+      <span class="brand-word">online<em>freedom</em></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Cómo trabajo</a>
+      <a href="#casos">Casos</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="ghost-link" href="https://wa.me/529624017470" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-light btn-sm" href="#contacto">Quiero mi prueba gratis</a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#servicios">Servicios</a>
+    <a href="#metodo">Cómo trabajo</a>
+    <a href="#casos">Casos</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#preguntas">Preguntas</a>
+    <a class="btn btn-light" href="#contacto">Quiero mi prueba gratis</a>
+  </div>
 </header>
 
-<!-- Portada -->
-<div class="hero-band" id="inicio">
-<div class="hero-grid" aria-hidden="true"></div>
-<div class="hero-glow uno" aria-hidden="true"></div>
-<div class="hero-glow dos" aria-hidden="true"></div>
-<section class="hero" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 520px; min-width: 0">
-<p style="margin: 0 0 22px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #22D3A6; background: rgba(34,211,166,0.10); border: 1px solid rgba(34,211,166,0.30); padding: 7px 14px; border-radius: 999px; max-width: 100%; line-height: 1.3">
-<span class="late" style="width: 8px; height: 8px; border-radius: 50%; background: #22D3A6; flex-shrink: 0"></span><span>IA y automatización<span class="solo-pc"> para negocios · Saltillo y todo México</span></span></p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5.4vw, 66px); line-height: 1.04; letter-spacing: -0.03em; color: #FFFFFF; text-wrap: balance">Tu WhatsApp no tiene por qué <span style="white-space: nowrap">ser tu</span> <span class="grad" style="white-space: nowrap">segundo trabajo.</span></h1>
-<p style="margin: 22px 0 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.4; font-weight: 600; color: #E6EEEC; max-width: 600px">Instala una IA que atiende 24/7 como si fueras tú, y encárgate solo en los momentos clave.</p>
-<p style="margin: 18px 0 0; font-size: 18px; color: #B6C4C0; max-width: 560px">Creo tu sitio web, un agente de IA que responde en WhatsApp y un CRM que ordena tus pedidos y clientes. Todo conectado y hecho a la medida de cómo trabaja tu negocio.</p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#contacto" style="background: #22D3A6; color: #06231C; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 12px; font-size: 17px">Quiero mi prueba gratis</a>
-<a href="https://wa.me/529624017470" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25); font-size: 17px">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>
-Probar el agente en WhatsApp</a>
-</div>
-<p style="margin: 22px 0 0; font-size: 15px; color: #8FA19C">Primera llamada gratis. Sin contrato forzoso.</p>
-</div>
+<main>
 
-<!-- Conversación de ejemplo -->
-<div id="chatWrap" style="position: relative; flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
-<div style="position: relative; width: 100%; max-width: 400px">
-<div class="flota f1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Respuesta al instante</div>
-<div class="flota f2" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>Aviso en tu celular</div>
-<figure id="chat" style="margin: 0; width: 100%; max-width: 400px; background: #111B21; border: 1px solid rgba(255,255,255,0.10); border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,0.45); overflow: hidden">
-<div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: #202C33; color: #E9EDEF">
-<span style="width: 38px; height: 38px; border-radius: 50%; background: #22D3A6; color: #06231C; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">TN</span>
-<div style="display: flex; flex-direction: column">
-<span style="font-weight: 600; font-size: 15px">Tu Negocio</span>
-<span style="font-size: 13px; color: #8696A0">en línea</span>
-</div>
-</div>
-<div style="padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #0B141A; font-size: 15px; background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 14px 14px">
-<p class="msg yo" style="margin: 0; align-self: flex-end; max-width: 80%; background: #005C4B; color: #E9EDEF; padding: 10px 14px; border-radius: 14px 14px 4px 14px">Hola, ¿tienen lugar para el sábado?</p>
-<p class="msg bot" style="margin: 0; align-self: flex-start; max-width: 85%; background: #202C33; color: #E9EDEF; padding: 10px 14px; border-radius: 14px 14px 14px 4px">Hola. Sí, el sábado tengo espacio a las 10:00, 12:00 y 16:00. ¿Cuál te acomoda?</p>
-<p class="msg yo" style="margin: 0; align-self: flex-end; max-width: 80%; background: #005C4B; color: #E9EDEF; padding: 10px 14px; border-radius: 14px 14px 4px 14px">A las 12, porfa</p>
-<p class="msg bot" style="margin: 0; align-self: flex-start; max-width: 85%; background: #202C33; color: #E9EDEF; padding: 10px 14px; border-radius: 14px 14px 14px 4px">Listo, quedó agendado a tu nombre. Te mando un recordatorio un día antes.</p>
-<p class="msg nota" style="margin: 4px 0 0; align-self: center; font-size: 12px; color: #8696A0; background: #182229; padding: 4px 12px; border-radius: 999px">Cita guardada en el CRM · aviso enviado al dueño</p>
-</div>
-<figcaption style="padding: 12px 20px; font-size: 13px; color: #8696A0; border-top: 1px solid #222D34; background: #111B21">Ejemplo de conversación con un agente de IA · <button type="button" id="replay" class="replay">Ver de nuevo</button></figcaption>
-</figure>
-</div>
-</div>
-</section>
-<div class="hero-stats" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 24px 72px">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 36px">
-<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">24<span style="color: #22D3A6">/7</span></p><p style="margin: 4px 0 0; font-size: 15px; color: #9FB0AC">tu WhatsApp atendido</p></div>
-<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF"><b class="num" data-n="3" style="font-weight: 700">3</b> <span style="color: #22D3A6; font-size: 26px">días</span></p><p style="margin: 4px 0 0; font-size: 15px; color: #9FB0AC">para tener tu sitio en línea</p></div>
-<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF"><b class="num" data-n="0" style="font-weight: 700">0</b> <span style="color: #22D3A6; font-size: 26px">plazos</span></p><p style="margin: 4px 0 0; font-size: 15px; color: #9FB0AC">forzosos: pagas mes a mes</p></div>
-<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF"><b class="num" data-n="100" style="font-weight: 700">100</b><span style="color: #22D3A6">%</span></p><p style="margin: 4px 0 0; font-size: 15px; color: #9FB0AC">tuyo: dominio y archivos a tu nombre</p></div>
-</div>
-</div>
-</div>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="dot"></span>IA y automatización · Saltillo y todo México</p>
 
-<!-- El problema -->
-<section style="background: #08111E; border-top: 1px solid #1B2A40; border-bottom: 1px solid #1B2A40">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3A6">01 · El problema</p>
-<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px">Si te pasa alguna de estas, estás perdiendo clientes sin darte cuenta</h2>
-<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="padding: 28px; border-radius: 16px; background: #0F1E33">
-<h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Contestas tarde</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">El cliente escribe a las 10 de la noche, no le responde nadie y a la mañana siguiente ya le compró a otro.</p>
-</div>
-<div style="padding: 28px; border-radius: 16px; background: #0F1E33">
-<h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Nadie te encuentra</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Sin sitio web ni perfil de Google bien hecho, cuando alguien busca lo que vendes aparece tu competencia.</p>
-</div>
-<div style="padding: 28px; border-radius: 16px; background: #0F1E33">
-<h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Todo es a mano</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Pedidos en libretas, comprobantes perdidos en el chat, las mismas preguntas una y otra vez. Tu día se va en eso.</p>
-</div>
-</div>
-</div>
-</section>
+      <h1 class="display hero-title">
+        Tu WhatsApp no tiene por qué <span class="nw">ser tu</span><br>
+        <span class="grad">segundo trabajo.</span>
+      </h1>
 
-<!-- Servicios -->
-<section id="servicios" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3A6">02 · Servicios</p>
-<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.02em; max-width: 760px">Las piezas que necesita tu negocio para vender en línea, conectadas entre sí</h2>
-<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-<div style="padding: 32px; border-radius: 18px; background: #0B1628; border: 1px solid #1B2A40">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 8h18M8 21h8"></path></svg>
-<h3 style="margin: 18px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Sitio web profesional</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Rápido, que se ve bien en el celular y que convierte visitas en mensajes. Con tu dominio y tu correo propio.</p>
-</div>
-<div style="padding: 32px; border-radius: 18px; background: #0F2238; color: #FFFFFF">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>
-<h3 style="margin: 18px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Agente de IA en WhatsApp</h3>
-<p style="margin: 10px 0 0; color: #C9D6D2">Responde dudas, da precios, toma pedidos y agenda citas a cualquier hora. Te pasa la conversación cuando hace falta una persona.</p>
-</div>
-<div style="padding: 32px; border-radius: 18px; background: #0B1628; border: 1px solid #1B2A40">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-<h3 style="margin: 18px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">CRM con IA</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Un tablero con tus clientes, pedidos y mensajes en un solo lugar. Te avisa cuando llega un pago o un pedido nuevo.</p>
-</div>
-<div style="padding: 32px; border-radius: 18px; background: #0B1628; border: 1px solid #1B2A40">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="18" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M8.5 6h7M18 8.5v7M8 8l8 8"></path></svg>
-<h3 style="margin: 18px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Automatización de procesos</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Flujos automáticos que hacen solos el trabajo repetitivo: registrar ventas, mandar recordatorios, mover datos entre tus apps.</p>
-</div>
-<div style="padding: 32px; border-radius: 18px; background: #0B1628; border: 1px solid #1B2A40">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
-<h3 style="margin: 18px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Perfil de Google y presencia local</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Tu negocio en Google Maps con fotos, horarios y reseñas, para que te encuentren los clientes de tu zona.</p>
-</div>
-<div style="padding: 32px; border-radius: 18px; background: #0B1628; border: 1px solid #1B2A40">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"></rect><rect x="3" y="14" width="18" height="6" rx="1.5"></rect><path d="M7 7h.01M7 17h.01"></path></svg>
-<h3 style="margin: 18px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Redes e infraestructura</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Servidores, VPN y redes seguras para negocios que necesitan algo más que una página.</p>
-</div>
-</div>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<span style="font-size: 15px; color: #A7B5B2; margin-right: 4px">El resultado:</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; padding: 10px 18px; border-radius: 999px; background: rgba(34,211,166,0.08); color: #5EEAC8">Más clientes</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; padding: 10px 18px; border-radius: 999px; background: rgba(34,211,166,0.08); color: #5EEAC8">Menos trabajo</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; padding: 10px 18px; border-radius: 999px; background: rgba(34,211,166,0.08); color: #5EEAC8">Más ingresos</span>
-</div>
-</section>
+      <p class="hero-lead">Instala una IA que atiende 24/7 como si fueras tú, y encárgate solo en los momentos clave.</p>
 
-<!-- Método -->
-<section id="metodo" style="background: #0F2238; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3A6">03 · Cómo trabajo</p>
-<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px">Primero entiendo tu negocio. Después construyo.</h2>
-<p style="margin: 16px 0 0; color: #C9D6D2; max-width: 640px; font-size: 18px">No instalo herramientas genéricas. Diseño un sistema que encaja con cómo vendes hoy.</p>
-<ol style="margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<li style="padding: 28px; border-radius: 16px; border: 1px solid #22344A">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #22D3A6">01</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Entender</h3>
-<p style="margin: 10px 0 0; color: #C9D6D2">Con unas preguntas cortas entiendo cómo te llegan los clientes y dónde se pierde tiempo.</p>
-</li>
-<li style="padding: 28px; border-radius: 16px; border: 1px solid #22344A">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #22D3A6">02</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Probar</h3>
-<p style="margin: 10px 0 0; color: #C9D6D2">En 2 o 3 días te muestro funcionando lo que más te urge, antes de que pagues.</p>
-</li>
-<li style="padding: 28px; border-radius: 16px; border: 1px solid #22344A">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #22D3A6">03</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Implementar</h3>
-<p style="margin: 10px 0 0; color: #C9D6D2">Construyo el sitio, el agente y el CRM, y te enseño a usarlos.</p>
-</li>
-<li style="padding: 28px; border-radius: 16px; border: 1px solid #22344A">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #22D3A6">04</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-family: 'Space Grotesk', sans-serif">Optimizar</h3>
-<p style="margin: 10px 0 0; color: #C9D6D2">Cada mes reviso cómo responde el agente y ajusto lo que haga falta.</p>
-</li>
-</ol>
-</div>
-</section>
+      <p class="hero-sub">
+        Creo tu sitio web, un agente de IA que responde en WhatsApp y un CRM que ordena
+        tus pedidos y clientes. Todo conectado y hecho a la medida de cómo trabajas.
+      </p>
 
-<!-- Casos -->
-<section id="casos" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3A6">04 · Casos reales</p>
-<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.02em; max-width: 760px">No te vendo una promesa. Uso estos sistemas en mis propios negocios.</h2>
-<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px">
-<article style="flex: 999 1 560px; min-width: 0; padding: 36px; border-radius: 20px; background: #0B1628; border: 1px solid #1B2A40">
-<p style="margin: 0; font-size: 14px; font-weight: 600; color: #22D3A6">Remesas Ya · Envíos de dinero</p>
-<h3 style="margin: 10px 0 0; font-size: 26px; line-height: 1.2; font-family: 'Space Grotesk', sans-serif">Un agente de WhatsApp que atiende a los clientes de principio a fin</h3>
-<p style="margin: 14px 0 0; color: #A7B5B2">Cotiza el envío, explica cómo pagar, lee la foto del comprobante, lo compara con el aviso del banco y pasa el envío a la columna correcta del CRM. Si algo no cuadra, avisa a una persona. Construido con automatizaciones e IA y atendiendo clientes reales todos los días.</p>
-<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
-<div style="padding: 18px; border-radius: 14px; background: rgba(34,211,166,0.08)">
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #5EEAC8">Hasta 50</p>
-<p style="margin: 4px 0 0; font-size: 14px; color: #C4CFCC">conversaciones al día</p>
-</div>
-<div style="padding: 18px; border-radius: 14px; background: rgba(34,211,166,0.08)">
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #5EEAC8">3 países</p>
-<p style="margin: 4px 0 0; font-size: 14px; color: #C4CFCC">Guyana, México y EE. UU.</p>
-</div>
-<div style="padding: 18px; border-radius: 14px; background: rgba(34,211,166,0.08)">
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #5EEAC8">Voz y foto</p>
-<p style="margin: 4px 0 0; font-size: 14px; color: #C4CFCC">entiende notas de voz y lee comprobantes</p>
-</div>
-</div>
-</article>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<article style="padding: 32px; border-radius: 20px; background: #0B1628; border: 1px solid #1B2A40">
-<p style="margin: 0; font-size: 14px; font-weight: 600; color: #22D3A6">Infraestructura de red</p>
-<h3 style="margin: 10px 0 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif">Servicio de VPN en producción</h3>
-<p style="margin: 10px 0 0; color: #A7B5B2">Administro una red de servidores con firewall y monitoreo que da servicio a clientes en otro país.</p>
-</article>
-<article style="padding: 32px; border-radius: 20px; background: #22D3A6; color: #06231C">
-<h3 style="margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif">Pruébalo tú mismo</h3>
-<p style="margin: 10px 0 0; color: #0B3B30">Escríbele a mi agente de demostración y ve cómo atendería a tus clientes.</p>
-<a data-msg="Hola, quiero probar el agente de demostración." href="https://wa.me/529624017470" style="margin-top: 20px; display: inline-block; background: #06231C; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 13px 20px; border-radius: 10px">Abrir demo en WhatsApp</a>
-</article>
-</div>
-</div>
-</section>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#contacto">Quiero mi prueba gratis <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-dark" data-msg="Hola, quiero probar el agente de demostración." href="https://wa.me/529624017470" target="_blank" rel="noopener">Probar el agente en WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
 
-<!-- Prueba gratis -->
-<section id="prueba" style="background: rgba(34,211,166,0.08)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5EEAC8">05 · Prueba gratis</p>
-<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.02em; max-width: 780px">Antes de que pagues, lo ves funcionando</h2>
-<p style="margin: 16px 0 0; color: #C4CFCC; font-size: 18px; max-width: 640px">Te hago <strong>unas preguntas cortas</strong> sobre tu negocio y en 2 o 3 días te muestro una prueba funcionando, con datos de ejemplo.</p>
-<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<div style="padding: 24px; border-radius: 16px; background: #0B1628">
-<h3 style="margin: 0; font-size: 19px; font-family: 'Space Grotesk', sans-serif">1. Me cuentas</h3>
-<p style="margin: 8px 0 0; color: #A7B5B2; font-size: 16px">Contestas 7 preguntas en 5 a 7 minutos: por WhatsApp, en un PDF o en una llamada.</p>
-</div>
-<div style="padding: 24px; border-radius: 16px; background: #0B1628">
-<h3 style="margin: 0; font-size: 19px; font-family: 'Space Grotesk', sans-serif">2. La armo</h3>
-<p style="margin: 8px 0 0; color: #A7B5B2; font-size: 16px">Armo la prueba con tu giro: el agente contestando, tus pedidos ordenados o tu sitio.</p>
-</div>
-<div style="padding: 24px; border-radius: 16px; background: #0B1628">
-<h3 style="margin: 0; font-size: 19px; font-family: 'Space Grotesk', sans-serif">3. La pruebas</h3>
-<p style="margin: 8px 0 0; color: #A7B5B2; font-size: 16px">Le escribes como si fueras cliente y ves cómo responde.</p>
-</div>
-<div style="padding: 24px; border-radius: 16px; background: #0B1628">
-<h3 style="margin: 0; font-size: 19px; font-family: 'Space Grotesk', sans-serif">4. Decides</h3>
-<p style="margin: 8px 0 0; color: #A7B5B2; font-size: 16px">Si te convence, la dejamos lista con tus datos, tus fotos y tu logo.</p>
-</div>
-</div>
-<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 380px; min-width: 0; padding: 32px; border-radius: 20px; background: #0B1628">
-<h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Te llevas</h3>
-<ul style="margin: 16px 0 0; padding: 0; list-style: none; color: #C4CFCC; display: flex; flex-direction: column; gap: 12px">
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg>Una prueba funcionando de lo que más te urge</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg>Ver cómo le contestaría el agente a tus clientes</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 3px"><path d="M5 12l5 5 9-10"></path></svg>Saber qué paquete te conviene y cuánto cuesta</li>
-</ul>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; padding: 32px; border-radius: 20px; background: #0F2238; color: #FFFFFF; display: flex; flex-direction: column">
-<h3 style="margin: 0; font-size: 20px; font-family: 'Space Grotesk', sans-serif">Gratis y sin compromiso</h3>
-<p style="margin: 12px 0 0; color: #C9D6D2; flex-grow: 1">La prueba no cuesta nada. Si no te convence, no pasa nada y no pagas.</p>
-<a href="#contacto" style="margin-top: 24px; align-self: flex-start; background: #22D3A6; color: #06231C; text-decoration: none; font-weight: 600; padding: 14px 22px; border-radius: 10px">Quiero mi prueba gratis</a>
-</div>
-</div>
-</div>
-</section>
+      <p class="hero-meta"><span aria-hidden="true">✓</span> Primera llamada gratis · Sin contrato forzoso</p>
 
-<!-- Diferencia -->
-<section style="max-width: 1200px; margin: 0 auto; padding: 104px 24px 40px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3A6">06 · La diferencia</p>
-<h2 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(38px, 5.6vw, 68px); line-height: 1.02; letter-spacing: -0.03em; max-width: 980px">No te vendo una página. Te armo un sistema que trabaja por ti.</h2>
-<p style="margin: 24px 0 0; color: #A7B5B2; font-size: 19px; max-width: 720px">Muchos venden el sitio web y desaparecen. Yo conecto el sitio, el WhatsApp y el CRM para que <strong style="color: #F1F5F4">cada mensaje termine en una venta registrada</strong>, y sigo ajustándolo cada mes. Y no son promesas: es lo mismo que uso en mis negocios.</p>
-</section>
+      <div class="hero-stage">
+        <div class="float-chip chip-a" aria-hidden="true">
+          <span class="chip-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5.5 13.5H11L10 21l8-11h-5.5z"/></svg></span>
+          <div><b>Respuesta al instante</b><small>aunque sea domingo</small></div>
+        </div>
+        <div class="float-chip chip-b" aria-hidden="true">
+          <span class="chip-ico mint"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 4.5-1.5 6-1.5 6h15S18 13.5 18 9z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></span>
+          <div><b>Aviso en tu celular</b><small>cuando llega un pedido</small></div>
+        </div>
 
-<!-- Paquetes -->
-<section id="paquetes" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3A6">07 · Paquetes</p>
-<h2 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px">Precios claros. Un pago de instalación y una mensualidad sin plazo forzoso</h2>
-<p style="margin: 16px 0 0; color: #A7B5B2; max-width: 680px; font-size: 18px">Empiezas con lo que necesitas hoy y subes de paquete cuando quieras. Todos incluyen hosting, mantenimiento y cambios pequeños cada mes.</p>
-<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: stretch">
-<div style="padding: 32px; border-radius: 20px; background: #0B1628; border: 1px solid #1B2A40; display: flex; flex-direction: column">
-<h3 style="margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif">Arranque</h3>
-<p style="margin: 8px 0 0; color: #A7B5B2">Para que te encuentren.</p>
-<p style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.02em">$2,500</p>
-<p style="margin: 2px 0 0; font-size: 15px; color: #8E9D99">instalación + <strong style="color: #F1F5F4">$299</strong> al mes</p>
-<ul style="margin: 24px 0 0; padding: 0; list-style: none; color: #C4CFCC; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Sitio web con el diseño de tu giro</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Dominio a tu nombre y hosting</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Perfil de Google creado u optimizado</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Logo sencillo si no tienes uno</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Botón de WhatsApp y de llamada</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Cambios pequeños cada mes</li>
-</ul>
-<a href="#contacto" style="margin-top: 28px; text-align: center; background: #0B1628; color: #F1F5F4; text-decoration: none; font-weight: 600; padding: 14px; border-radius: 10px; border: 1px solid #2A3C55">Empezar con Arranque</a>
-</div>
-<div style="padding: 32px; border-radius: 20px; background: #0B1628; border: 1px solid #1B2A40; display: flex; flex-direction: column">
-<h3 style="margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif">Negocio</h3>
-<p style="margin: 8px 0 0; color: #A7B5B2">Para que no se te escape nadie.</p>
-<p style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.02em">$3,500</p>
-<p style="margin: 2px 0 0; font-size: 15px; color: #8E9D99">instalación + <strong style="color: #F1F5F4">$499</strong> al mes</p>
-<ul style="margin: 24px 0 0; padding: 0; list-style: none; color: #C4CFCC; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Todo lo del paquete Arranque</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>CRM adaptado a tu giro: pedidos, citas o cotizaciones</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Avisos al celular cuando entra algo nuevo</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Petición de reseñas automática después de cada venta</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Reporte mensual con tus números</li>
-</ul>
-<a href="#contacto" style="margin-top: 28px; text-align: center; background: #0B1628; color: #F1F5F4; text-decoration: none; font-weight: 600; padding: 14px; border-radius: 10px; border: 1px solid #2A3C55">Empezar con Negocio</a>
-</div>
-<div style="padding: 32px; border-radius: 20px; background: #0F2238; color: #FFFFFF; display: flex; flex-direction: column; position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,166,0.30), transparent 65%)"></div>
-<p style="position: relative; margin: 0 0 12px; align-self: flex-start; font-size: 13px; font-weight: 700; color: #F1F5F4; background: #22D3A6; padding: 5px 12px; border-radius: 999px">Lo mismo que uso en mis negocios</p>
-<h3 style="position: relative; margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif">Pro con IA</h3>
-<p style="position: relative; margin: 8px 0 0; color: #C9D6D2">Para que te atiendan aunque no estés.</p>
-<p style="position: relative; margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.02em">$6,000</p>
-<p style="position: relative; margin: 2px 0 0; font-size: 15px; color: #A9C9C2">instalación + <strong style="color: #FFFFFF">desde $1,200</strong> al mes</p>
-<ul style="position: relative; margin: 24px 0 0; padding: 0; list-style: none; color: #DCE6E3; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Todo lo del paquete Negocio</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Agente de IA en tu WhatsApp conectado al CRM: da tus servicios o menú, toma pedidos o citas y te pasa la conversación cuando hace falta</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Reconoce a tus clientes de siempre</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Recordatorios y mensajes a clientes que dejaron de comprar</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>4 publicaciones al mes en tu perfil de Google</li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 4px"><path d="M5 12l5 5 9-10"></path></svg>Consumo de WhatsApp e IA incluido, con tope</li>
-</ul>
-<a href="#contacto" style="position: relative; margin-top: 28px; text-align: center; background: #22D3A6; color: #06231C; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 10px">Quiero mi prueba gratis</a>
-</div>
-</div>
-<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; padding: 24px 28px; border-radius: 16px; background: rgba(34,211,166,0.08)">
-<p style="margin: 0; color: #C4CFCC; flex: 1 1 420px"><strong style="color: #F1F5F4">¿Algo más grande?</strong> Automatizaciones a la medida entre tus sistemas, integraciones, redes, servidores y VPN. Te cotizo después de conocer tu negocio.</p>
-<a href="#contacto" style="background: #0F2238; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 13px 20px; border-radius: 10px">Pedir cotización</a>
-</div>
-<p style="margin: 18px 0 0; font-size: 14px; color: #8E9D99">Precios en pesos mexicanos. Instalación con 50% de anticipo. El logo sencillo va incluido en todos los paquetes. Extras: sesión de fotos, menú o catálogo digital y anuncios en Facebook o Google.</p>
-</section>
+        <div class="phone" aria-label="Ejemplo de conversación con el agente de IA">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="chat-top">
+              <span class="avatar">TN</span>
+              <div class="chat-who">
+                <b>Tu Negocio</b>
+                <small><span class="live"></span> en línea</small>
+              </div>
+              <span class="chat-dots" aria-hidden="true">⋮</span>
+            </div>
 
-<!-- Preguntas frecuentes -->
-<section id="preguntas" style="background: #08111E; border-top: 1px solid #1B2A40">
-<div style="max-width: 860px; margin: 0 auto; padding: 96px 24px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -0.02em">Preguntas frecuentes</h2>
-<div style="margin-top: 36px; display: flex; flex-direction: column; border-top: 1px solid #1B2A40">
-<details class="faq" style="border-bottom: 1px solid #1B2A40" open>
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿Por qué una prueba gratis?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">Porque así ves funcionando lo que te vamos a hacer antes de pagar. Si no te sirve, no pierdes nada ni pagas por cosas que no vas a usar.</p>
-</details>
-<details class="faq" style="border-bottom: 1px solid #1B2A40">
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿Tengo que dejar de usar lo que ya uso?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">No. Me conecto a lo que ya tienes (WhatsApp, Google Sheets, tu correo, tu sistema de ventas) y lo hago trabajar junto.</p>
-</details>
-<details class="faq" style="border-bottom: 1px solid #1B2A40">
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿Necesito saber de tecnología?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">No. Yo me encargo de todo lo técnico y te dejo un sistema fácil de usar, con botones en lugar de configuraciones. Te enseño a usarlo y quedo disponible para dudas.</p>
-</details>
-<details class="faq" style="border-bottom: 1px solid #1B2A40">
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿El agente de IA reemplaza a mi personal?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">No. Se encarga de lo repetitivo (precios, horarios, pedidos, citas) y te pasa la conversación cuando hace falta una persona. Tu equipo atiende lo importante.</p>
-</details>
-<details class="faq" style="border-bottom: 1px solid #1B2A40">
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿Tengo que cambiar mi número de WhatsApp?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">No. Puedes seguir usando tu mismo número desde tu celular mientras el agente responde en automático.</p>
-</details>
-<details class="faq" style="border-bottom: 1px solid #1B2A40">
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿Sirve para mi tipo de negocio?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">Si recibes clientes por WhatsApp, redes o teléfono, casi seguro que sí: restaurantes, tiendas, servicios, proveedores, transporte. Con la prueba ves tú mismo si te conviene o no.</p>
-</details>
-<details class="faq" style="border-bottom: 1px solid #1B2A40">
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿Cuánto tarda en estar listo?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">Un sitio queda en línea en unos 3 días. Con CRM y agente de IA, alrededor de una semana, según lo que necesite tu negocio.</p>
-</details>
-<details class="faq" style="border-bottom: 1px solid #1B2A40">
-<summary style="min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; cursor: pointer; font-size: 18px; font-weight: 600; color: #F1F5F4; list-style: none"><span>¿Hay contrato forzoso?</span><span class="sign" aria-hidden="true" style="font-size: 24px; color: #22D3A6; flex-shrink: 0">+</span></summary>
-<p style="margin: 0; padding: 0 40px 22px 0; color: #A7B5B2">No. Pagas la instalación una vez y la mensualidad mes a mes. Si un día quieres cancelar, cancelas.</p>
-</details>
+            <div class="chat-body" id="chat">
+              <div class="bubble them">Hola, ¿tienen lugar para el sábado?</div>
+              <div class="bubble me">Hola. Sí, el sábado tengo espacio a las 10:00, 12:00 y 16:00. ¿Cuál te acomoda?</div>
+              <div class="bubble them">A las 12, porfa</div>
+              <div class="bubble me">Listo, quedó agendado a tu nombre. Te mando un recordatorio un día antes.</div>
+              <div class="chat-note">Cita guardada en el CRM · aviso enviado al dueño</div>
+              <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
 
-</div>
-</div>
-</section>
+            <div class="chat-input" aria-hidden="true">
+              <span>Escribe un mensaje…</span><span class="send">➤</span>
+            </div>
+          </div>
+        </div>
 
-<!-- Contacto -->
-<section id="contacto" style="position: relative; overflow: hidden; border-top: 1px solid #16243A">
-<div aria-hidden="true" style="position: absolute; left: 50%; top: -260px; width: 900px; height: 520px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(34,211,166,0.16), transparent 65%); pointer-events: none"></div>
-<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 104px 24px">
-<div style="text-align: center; max-width: 760px; margin: 0 auto">
-<p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #22D3A6; background: rgba(34,211,166,0.10); border: 1px solid rgba(34,211,166,0.30); padding: 7px 14px; border-radius: 999px"><span class="late" style="width: 8px; height: 8px; border-radius: 50%; background: #22D3A6"></span>08 · Empecemos</p>
-<h2 style="margin: 18px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; color: #F1F5F4">Si quieres que tu negocio atienda solo, <span class="grad">necesitas un sistema</span></h2>
-<p style="margin: 18px 0 0; color: #A7B5B2; font-size: 18px">Escríbeme por donde te quede más cómodo. Te respondo en menos de 24 horas y agendamos la llamada gratis.</p>
-</div>
+        <div class="float-chip chip-c" aria-hidden="true">
+          <span class="chip-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M3.5 10.5h17"/></svg></span>
+          <div><b>Cita en el CRM</b><small>sábado · 12:00</small></div>
+        </div>
+      </div>
 
-<div style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div class="hero-foot">
+        <span class="tiny"><span aria-hidden="true">↓</span> Baja para descubrir</span>
+        <span class="tiny caps">Saltillo · El mundo · Tu gente</span>
+        <a class="tiny" href="https://wa.me/529624017470" target="_blank" rel="noopener">Hablar conmigo ↗</a>
+      </div>
+    </div>
+  </section>
 
-<div class="lift" style="position: relative; padding: 28px; border-radius: 20px; border: 1px solid rgba(34,211,166,0.35); background: linear-gradient(145deg, rgba(34,211,166,0.14), rgba(34,211,166,0.02) 55%), #0B1628">
-<div style="display: flex; align-items: flex-start; gap: 16px">
-<span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: #22D3A6; color: #06231C; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg></span>
-<div style="flex: 1; min-width: 0">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><h3 style="margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif; color: #F1F5F4">WhatsApp</h3><span style="font-size: 12px; font-weight: 700; color: #06231C; background: #22D3A6; padding: 3px 10px; border-radius: 999px">La vía más rápida</span></div>
-<p style="margin: 6px 0 0; color: #A7B5B2">Mándame un mensaje y te contesto el mismo día. El chat se abre con un saludo ya escrito.</p>
-</div>
-</div>
-<div style="margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<a href="https://wa.me/529624017470" style="flex: 1 1 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; background: #22D3A6; color: #06231C; text-decoration: none; font-weight: 700; font-size: 17px; border-radius: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>Abrir chat</a>
-<div class="qr" style="display: flex; align-items: center; gap: 14px">
-<svg role="img" aria-label="Código QR para abrir el chat de WhatsApp" width="92" height="92" viewBox="0 0 43 43" style="background: #FFFFFF; border-radius: 12px; padding: 6px"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM12,1H13V2H12zM13,1H14V2H13zM14,1H15V2H14zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM20,1H21V2H20zM21,1H22V2H21zM22,1H23V2H22zM23,1H24V2H23zM24,1H25V2H24zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM32,1H33V2H32zM33,1H34V2H33zM35,1H36V2H35zM36,1H37V2H36zM37,1H38V2H37zM38,1H39V2H38zM39,1H40V2H39zM40,1H41V2H40zM41,1H42V2H41zM1,2H2V3H1zM7,2H8V3H7zM11,2H12V3H11zM15,2H16V3H15zM18,2H19V3H18zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM27,2H28V3H27zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM33,2H34V3H33zM35,2H36V3H35zM41,2H42V3H41zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM20,3H21V4H20zM22,3H23V4H22zM23,3H24V4H23zM28,3H29V4H28zM30,3H31V4H30zM32,3H33V4H32zM35,3H36V4H35zM37,3H38V4H37zM38,3H39V4H38zM39,3H40V4H39zM41,3H42V4H41zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM16,4H17V5H16zM17,4H18V5H17zM18,4H19V5H18zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM26,4H27V5H26zM29,4H30V5H29zM31,4H32V5H31zM32,4H33V5H32zM35,4H36V5H35zM37,4H38V5H37zM38,4H39V5H38zM39,4H40V5H39zM41,4H42V5H41zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM21,5H22V6H21zM24,5H25V6H24zM27,5H28V6H27zM28,5H29V6H28zM31,5H32V6H31zM35,5H36V6H35zM37,5H38V6H37zM38,5H39V6H38zM39,5H40V6H39zM41,5H42V6H41zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM25,6H26V7H25zM28,6H29V7H28zM29,6H30V7H29zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM33,6H34V7H33zM35,6H36V7H35zM41,6H42V7H41zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM29,7H30V8H29zM31,7H32V8H31zM33,7H34V8H33zM35,7H36V8H35zM36,7H37V8H36zM37,7H38V8H37zM38,7H39V8H38zM39,7H40V8H39zM40,7H41V8H40zM41,7H42V8H41zM10,8H11V9H10zM11,8H12V9H11zM12,8H13V9H12zM14,8H15V9H14zM15,8H16V9H15zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM27,8H28V9H27zM28,8H29V9H28zM30,8H31V9H30zM31,8H32V9H31zM33,8H34V9H33zM1,9H2V10H1zM4,9H5V10H4zM6,9H7V10H6zM7,9H8V10H7zM9,9H10V10H9zM12,9H13V10H12zM17,9H18V10H17zM19,9H20V10H19zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM26,9H27V10H26zM29,9H30V10H29zM32,9H33V10H32zM33,9H34V10H33zM34,9H35V10H34zM36,9H37V10H36zM2,10H3V11H2zM5,10H6V11H5zM6,10H7V11H6zM9,10H10V11H9zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM18,10H19V11H18zM19,10H20V11H19zM22,10H23V11H22zM23,10H24V11H23zM26,10H27V11H26zM27,10H28V11H27zM30,10H31V11H30zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM38,10H39V11H38zM39,10H40V11H39zM40,10H41V11H40zM41,10H42V11H41zM1,11H2V12H1zM4,11H5V12H4zM6,11H7V12H6zM7,11H8V12H7zM8,11H9V12H8zM10,11H11V12H10zM11,11H12V12H11zM13,11H14V12H13zM15,11H16V12H15zM17,11H18V12H17zM19,11H20V12H19zM20,11H21V12H20zM23,11H24V12H23zM25,11H26V12H25zM27,11H28V12H27zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM36,11H37V12H36zM37,11H38V12H37zM38,11H39V12H38zM39,11H40V12H39zM1,12H2V13H1zM2,12H3V13H2zM3,12H4V13H3zM6,12H7V13H6zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM14,12H15V13H14zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM26,12H27V13H26zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM31,12H32V13H31zM35,12H36V13H35zM39,12H40V13H39zM41,12H42V13H41zM2,13H3V14H2zM4,13H5V14H4zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM13,13H14V14H13zM18,13H19V14H18zM21,13H22V14H21zM22,13H23V14H22zM26,13H27V14H26zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM34,13H35V14H34zM35,13H36V14H35zM36,13H37V14H36zM38,13H39V14H38zM41,13H42V14H41zM1,14H2V15H1zM2,14H3V15H2zM4,14H5V15H4zM5,14H6V15H5zM8,14H9V15H8zM9,14H10V15H9zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM21,14H22V15H21zM22,14H23V15H22zM24,14H25V15H24zM27,14H28V15H27zM29,14H30V15H29zM30,14H31V15H30zM32,14H33V15H32zM33,14H34V15H33zM34,14H35V15H34zM36,14H37V15H36zM38,14H39V15H38zM40,14H41V15H40zM1,15H2V16H1zM4,15H5V16H4zM5,15H6V16H5zM7,15H8V16H7zM8,15H9V16H8zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM14,15H15V16H14zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM27,15H28V16H27zM31,15H32V16H31zM35,15H36V16H35zM36,15H37V16H36zM37,15H38V16H37zM40,15H41V16H40zM41,15H42V16H41zM1,16H2V17H1zM2,16H3V17H2zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM12,16H13V17H12zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM21,16H22V17H21zM22,16H23V17H22zM24,16H25V17H24zM26,16H27V17H26zM27,16H28V17H27zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM35,16H36V17H35zM40,16H41V17H40zM41,16H42V17H41zM4,17H5V18H4zM7,17H8V18H7zM8,17H9V18H8zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM16,17H17V18H16zM18,17H19V18H18zM22,17H23V18H22zM23,17H24V18H23zM25,17H26V18H25zM27,17H28V18H27zM30,17H31V18H30zM31,17H32V18H31zM32,17H33V18H32zM33,17H34V18H33zM36,17H37V18H36zM38,17H39V18H38zM40,17H41V18H40zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM11,18H12V19H11zM16,18H17V19H16zM18,18H19V19H18zM19,18H20V19H19zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM29,18H30V19H29zM32,18H33V19H32zM35,18H36V19H35zM36,18H37V19H36zM41,18H42V19H41zM1,19H2V20H1zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM10,19H11V20H10zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM18,19H19V20H18zM23,19H24V20H23zM26,19H27V20H26zM30,19H31V20H30zM31,19H32V20H31zM34,19H35V20H34zM37,19H38V20H37zM38,19H39V20H38zM40,19H41V20H40zM41,19H42V20H41zM2,20H3V21H2zM5,20H6V21H5zM6,20H7V21H6zM9,20H10V21H9zM10,20H11V21H10zM13,20H14V21H13zM17,20H18V21H17zM21,20H22V21H21zM22,20H23V21H22zM26,20H27V21H26zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM35,20H36V21H35zM36,20H37V21H36zM38,20H39V21H38zM1,21H2V22H1zM2,21H3V22H2zM3,21H4V22H3zM5,21H6V22H5zM7,21H8V22H7zM8,21H9V22H8zM9,21H10V22H9zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM16,21H17V22H16zM18,21H19V22H18zM21,21H22V22H21zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM29,21H30V22H29zM34,21H35V22H34zM35,21H36V22H35zM38,21H39V22H38zM39,21H40V22H39zM40,21H41V22H40zM2,22H3V23H2zM4,22H5V23H4zM8,22H9V23H8zM9,22H10V23H9zM11,22H12V23H11zM13,22H14V23H13zM14,22H15V23H14zM15,22H16V23H15zM16,22H17V23H16zM18,22H19V23H18zM22,22H23V23H22zM23,22H24V23H23zM25,22H26V23H25zM26,22H27V23H26zM30,22H31V23H30zM33,22H34V23H33zM34,22H35V23H34zM40,22H41V23H40zM41,22H42V23H41zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM6,23H7V24H6zM7,23H8V24H7zM13,23H14V24H13zM15,23H16V24H15zM18,23H19V24H18zM20,23H21V24H20zM23,23H24V24H23zM26,23H27V24H26zM29,23H30V24H29zM31,23H32V24H31zM32,23H33V24H32zM37,23H38V24H37zM39,23H40V24H39zM40,23H41V24H40zM1,24H2V25H1zM3,24H4V25H3zM5,24H6V25H5zM6,24H7V25H6zM12,24H13V25H12zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM19,24H20V25H19zM20,24H21V25H20zM22,24H23V25H22zM25,24H26V25H25zM26,24H27V25H26zM31,24H32V25H31zM35,24H36V25H35zM38,24H39V25H38zM39,24H40V25H39zM40,24H41V25H40zM41,24H42V25H41zM1,25H2V26H1zM2,25H3V26H2zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM8,25H9V26H8zM9,25H10V26H9zM10,25H11V26H10zM11,25H12V26H11zM12,25H13V26H12zM15,25H16V26H15zM17,25H18V26H17zM18,25H19V26H18zM19,25H20V26H19zM22,25H23V26H22zM23,25H24V26H23zM26,25H27V26H26zM27,25H28V26H27zM29,25H30V26H29zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM33,25H34V26H33zM34,25H35V26H34zM35,25H36V26H35zM38,25H39V26H38zM40,25H41V26H40zM2,26H3V27H2zM3,26H4V27H3zM6,26H7V27H6zM8,26H9V27H8zM10,26H11V27H10zM13,26H14V27H13zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM20,26H21V27H20zM22,26H23V27H22zM27,26H28V27H27zM30,26H31V27H30zM32,26H33V27H32zM34,26H35V27H34zM38,26H39V27H38zM2,27H3V28H2zM3,27H4V28H3zM7,27H8V28H7zM9,27H10V28H9zM12,27H13V28H12zM14,27H15V28H14zM16,27H17V28H16zM18,27H19V28H18zM19,27H20V28H19zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM24,27H25V28H24zM30,27H31V28H30zM33,27H34V28H33zM34,27H35V28H34zM35,27H36V28H35zM37,27H38V28H37zM40,27H41V28H40zM41,27H42V28H41zM5,28H6V29H5zM13,28H14V29H13zM16,28H17V29H16zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM20,28H21V29H20zM22,28H23V29H22zM24,28H25V29H24zM26,28H27V29H26zM28,28H29V29H28zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM33,28H34V29H33zM37,28H38V29H37zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM7,29H8V30H7zM10,29H11V30H10zM14,29H15V30H14zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM31,29H32V30H31zM34,29H35V30H34zM36,29H37V30H36zM40,29H41V30H40zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM12,30H13V31H12zM13,30H14V31H13zM15,30H16V31H15zM16,30H17V31H16zM17,30H18V31H17zM20,30H21V31H20zM21,30H22V31H21zM22,30H23V31H22zM25,30H26V31H25zM26,30H27V31H26zM29,30H30V31H29zM31,30H32V31H31zM35,30H36V31H35zM36,30H37V31H36zM39,30H40V31H39zM40,30H41V31H40zM41,30H42V31H41zM1,31H2V32H1zM6,31H7V32H6zM7,31H8V32H7zM8,31H9V32H8zM10,31H11V32H10zM18,31H19V32H18zM19,31H20V32H19zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM33,31H34V32H33zM37,31H38V32H37zM38,31H39V32H38zM39,31H40V32H39zM40,31H41V32H40zM41,31H42V32H41zM8,32H9V33H8zM9,32H10V33H9zM10,32H11V33H10zM13,32H14V33H13zM14,32H15V33H14zM16,32H17V33H16zM18,32H19V33H18zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM25,32H26V33H25zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM40,32H41V33H40zM1,33H2V34H1zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM22,33H23V34H22zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM33,33H34V34H33zM34,33H35V34H34zM35,33H36V34H35zM36,33H37V34H36zM37,33H38V34H37zM38,33H39V34H38zM39,33H40V34H39zM40,33H41V34H40zM9,34H10V35H9zM12,34H13V35H12zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM18,34H19V35H18zM19,34H20V35H19zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM32,34H33V35H32zM33,34H34V35H33zM37,34H38V35H37zM38,34H39V35H38zM41,34H42V35H41zM1,35H2V36H1zM2,35H3V36H2zM3,35H4V36H3zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM7,35H8V36H7zM10,35H11V36H10zM12,35H13V36H12zM16,35H17V36H16zM17,35H18V36H17zM19,35H20V36H19zM20,35H21V36H20zM22,35H23V36H22zM23,35H24V36H23zM25,35H26V36H25zM26,35H27V36H26zM27,35H28V36H27zM31,35H32V36H31zM33,35H34V36H33zM35,35H36V36H35zM37,35H38V36H37zM38,35H39V36H38zM1,36H2V37H1zM7,36H8V37H7zM9,36H10V37H9zM11,36H12V37H11zM12,36H13V37H12zM19,36H20V37H19zM20,36H21V37H20zM26,36H27V37H26zM31,36H32V37H31zM32,36H33V37H32zM33,36H34V37H33zM37,36H38V37H37zM39,36H40V37H39zM40,36H41V37H40zM1,37H2V38H1zM3,37H4V38H3zM4,37H5V38H4zM5,37H6V38H5zM7,37H8V38H7zM10,37H11V38H10zM11,37H12V38H11zM13,37H14V38H13zM16,37H17V38H16zM17,37H18V38H17zM19,37H20V38H19zM21,37H22V38H21zM27,37H28V38H27zM29,37H30V38H29zM30,37H31V38H30zM33,37H34V38H33zM34,37H35V38H34zM35,37H36V38H35zM36,37H37V38H36zM37,37H38V38H37zM41,37H42V38H41zM1,38H2V39H1zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM7,38H8V39H7zM9,38H10V39H9zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM14,38H15V39H14zM15,38H16V39H15zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM22,38H23V39H22zM23,38H24V39H23zM25,38H26V39H25zM27,38H28V39H27zM28,38H29V39H28zM32,38H33V39H32zM34,38H35V39H34zM35,38H36V39H35zM37,38H38V39H37zM41,38H42V39H41zM1,39H2V40H1zM3,39H4V40H3zM4,39H5V40H4zM5,39H6V40H5zM7,39H8V40H7zM10,39H11V40H10zM15,39H16V40H15zM16,39H17V40H16zM17,39H18V40H17zM18,39H19V40H18zM21,39H22V40H21zM23,39H24V40H23zM24,39H25V40H24zM26,39H27V40H26zM29,39H30V40H29zM33,39H34V40H33zM37,39H38V40H37zM39,39H40V40H39zM40,39H41V40H40zM41,39H42V40H41zM1,40H2V41H1zM7,40H8V41H7zM10,40H11V41H10zM11,40H12V41H11zM12,40H13V41H12zM21,40H22V41H21zM22,40H23V41H22zM24,40H25V41H24zM26,40H27V41H26zM30,40H31V41H30zM32,40H33V41H32zM33,40H34V41H33zM34,40H35V41H34zM35,40H36V41H35zM36,40H37V41H36zM38,40H39V41H38zM40,40H41V41H40zM1,41H2V42H1zM2,41H3V42H2zM3,41H4V42H3zM4,41H5V42H4zM5,41H6V42H5zM6,41H7V42H6zM7,41H8V42H7zM9,41H10V42H9zM10,41H11V42H10zM11,41H12V42H11zM13,41H14V42H13zM16,41H17V42H16zM18,41H19V42H18zM19,41H20V42H19zM22,41H23V42H22zM27,41H28V42H27zM30,41H31V42H30zM33,41H34V42H33zM36,41H37V42H36zM37,41H38V42H37zM40,41H41V42H40z" fill="#0A1626"></path></svg>
-<span style="font-size: 13px; color: #8E9D99; max-width: 130px; line-height: 1.4">¿Estás en la computadora? Escanéalo con tu celular.</span>
-</div>
-</div>
-</div>
+  <!-- STATS -->
+  <section class="stats" aria-label="Datos rápidos">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>24/7</b><span>tu WhatsApp atendido</span></div>
+      <div class="stat"><b>3 días</b><span>para tener tu sitio en línea</span></div>
+      <div class="stat"><b>0 plazos</b><span>forzosos: pagas mes a mes</span></div>
+      <div class="stat"><b>100%</b><span>tuyo: dominio y archivos a tu nombre</span></div>
+    </div>
+  </section>
 
-<div class="lift" style="padding: 28px; border-radius: 20px; border: 1px solid #1B2A40; background: #0B1628">
-<div style="display: flex; align-items: flex-start; gap: 16px">
-<span style="flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: rgba(111,227,245,0.12); color: #6FE3F5; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
-<div style="flex: 1; min-width: 0">
-<h3 style="margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif; color: #F1F5F4">Correo</h3>
-<p style="margin: 6px 0 0; color: #A7B5B2">Para mandarme documentos, presupuestos o algo largo. Toca el correo para escribir o cópialo.</p>
-</div>
-</div>
-<div style="margin-top: 18px; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-radius: 12px; border: 1px solid #263750; background: #08111E">
-<a id="correoTxt" href="mailto:onlinefreedom.proyect@gmail.com" style="flex: 1; min-width: 0; color: #F1F5F4; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">onlinefreedom.proyect@gmail.com</a>
-<button type="button" id="copiar" aria-label="Copiar correo" title="Copiar correo" style="flex-shrink: 0; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid #263750; background: #0F1E33; color: #F1F5F4; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
-</div>
-<p id="copiado" role="status" style="margin: 8px 0 0; min-height: 18px; font-size: 13px; color: #22D3A6"></p>
-</div>
+  <!-- 01 PROBLEMA -->
+  <section class="section" id="problema">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">01 / El problema</p>
+        <h2 class="display h2">Si te pasa alguna de estas,<br><span class="dim">estás perdiendo clientes</span> sin darte cuenta.</h2>
+      </div>
 
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; color: #A7B5B2; font-size: 15px">
-<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Respuesta en menos de 24 h</li>
-<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Prueba gratis en 2 o 3 días</li>
-<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22D3A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Saltillo y todo México</li>
-</ul>
-</div>
+      <div class="cards three">
+        <article class="card">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <h3>Contestas tarde</h3>
+          <p>El cliente escribe a las 10 de la noche, no le responde nadie y a la mañana siguiente ya le compró a otro.</p>
+        </article>
+        <article class="card">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+          <h3>Nadie te encuentra</h3>
+          <p>Sin sitio web ni perfil de Google bien hecho, cuando alguien busca lo que vendes aparece tu competencia.</p>
+        </article>
+        <article class="card">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.3 1.6-2.3-1.6L8.4 20.5 6 18.9z"/><path d="M9 8.5h6M9 12h6"/></svg></span>
+          <h3>Todo es a mano</h3>
+          <p>Pedidos en libretas, comprobantes perdidos en el chat, las mismas preguntas una y otra vez. Tu día se va en eso.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<form id="contacto-form" style="flex: 1 1 480px; min-width: 0; padding: 32px; border-radius: 20px; background: #0B1628; border: 1px solid #1B2A40; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; align-content: start">
-<div style="grid-column: 1 / -1">
-<h3 style="margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif; color: #F1F5F4">Cuéntame de tu negocio</h3>
-<p style="margin: 6px 0 0; color: #A7B5B2; font-size: 15px">Al enviar se abre WhatsApp con tus datos ya escritos, listos para mandar.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="nombre" style="font-size: 14px; font-weight: 600; color: #C4CFCC">Nombre</label><input id="nombre" name="nombre" type="text" required autocomplete="name" style="min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #263750; background: #08111E; color: #F1F5F4; font-size: 16px; font-family: Inter, sans-serif"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="whatsapp" style="font-size: 14px; font-weight: 600; color: #C4CFCC">Tu WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" required autocomplete="tel" style="min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #263750; background: #08111E; color: #F1F5F4; font-size: 16px; font-family: Inter, sans-serif"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="correo" style="font-size: 14px; font-weight: 600; color: #C4CFCC">Correo (opcional)</label><input id="correo" name="correo" type="email" autocomplete="email" style="min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #263750; background: #08111E; color: #F1F5F4; font-size: 16px; font-family: Inter, sans-serif"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="tipo" style="font-size: 14px; font-weight: 600; color: #C4CFCC">Tipo de negocio</label><select id="tipo" name="tipo" style="min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #263750; background: #08111E; color: #F1F5F4; font-size: 16px; font-family: Inter, sans-serif; padding: 0 12px">
-<option>Elige una opción</option><option>Restaurante o comida</option><option>Tienda o comercio</option><option>Salud y belleza</option><option>Servicios profesionales</option><option>Industria o proveedor</option><option>Fletes, mudanzas o transporte</option><option>Otro</option>
-</select></div>
-<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px"><label for="reto" style="font-size: 14px; font-weight: 600; color: #C4CFCC">¿Cuál es tu mayor reto hoy?</label><textarea id="reto" name="reto" rows="4" style="min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid #263750; background: #08111E; color: #F1F5F4; font-size: 16px; font-family: Inter, sans-serif; padding: 12px 14px; resize: vertical"></textarea></div>
-<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label for="sitio">No llenar</label><input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off"></div>
-<div style="grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px"><input id="privacidad" name="privacidad" type="checkbox" required style="width: 20px; height: 20px; margin-top: 2px; accent-color: #22D3A6"><label for="privacidad" style="font-size: 14px; color: #A7B5B2">Acepto el <a href="#aviso">aviso de privacidad</a></label></div>
-<button type="submit" style="grid-column: 1 / -1; min-height: 56px; border: none; border-radius: 12px; background: #22D3A6; color: #06231C; font-weight: 700; font-size: 17px; font-family: Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>Enviar por WhatsApp</button>
-<p style="grid-column: 1 / -1; margin: 0; font-size: 13px; color: #8E9D99; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8E9D99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Tus datos solo se usan para responderte. No los comparto con nadie.</p>
-</form>
-</div>
-</div>
-</section>
+  <!-- 02 SERVICIOS -->
+  <section class="section" id="servicios">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="kicker">02 / Servicios</p>
+          <h2 class="display h2">Las piezas que necesita tu negocio<br><span class="dim">para vender en línea,</span> conectadas entre sí.</h2>
+        </div>
+        <a class="link-arrow" href="#paquetes">Ver paquetes <span aria-hidden="true">↗</span></a>
+      </div>
 
-<!-- Pie de página -->
-<footer style="background: #03080F; color: #C9D6D2">
-<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 15px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="display: flex; align-items: center; gap: 10px">
-<svg width="36" height="36" viewBox="-1 0 86 100" aria-hidden="true"><circle cx="42" cy="50" r="40" fill="none" stroke="#22D3A6" stroke-width="6" opacity="0.4"></circle><circle cx="53" cy="50" r="26" fill="none" stroke="#22D3A6" stroke-width="6" opacity="0.7"></circle><circle cx="61" cy="50" r="13" fill="none" stroke="#22D3A6" stroke-width="6"></circle><circle cx="66" cy="50" r="5" fill="#22D3A6"></circle></svg>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; letter-spacing: -0.03em; font-weight: 500; color: #FFFFFF">online<span style="font-weight: 700; color: #22D3A6">freedom</span></span>
-</span>
-<span>IA y automatización para negocios · Saltillo, Coahuila</span>
-</div>
-<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center">
-<a id="aviso" href="#aviso" style="color: #C9D6D2">Aviso de privacidad</a>
-<a href="#terminos" style="color: #C9D6D2">Términos</a>
-<span>© 2026 Onlinefreedom</span>
-</nav>
-</div>
+      <div class="cards services">
+        <article class="card service">
+          <div class="service-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h3>Sitio web profesional</h3>
+          <p>Rápido, que se ve bien en el celular y que convierte visitas en mensajes. Con tu dominio y tu correo propio.</p>
+          <a class="service-link" href="#contacto">Ver servicio</a>
+        </article>
+
+        <article class="card service">
+          <div class="service-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7L4 20l1.4-4.3A8 8 0 1 1 20.5 11.5z"/></svg></span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h3>Agente de IA en WhatsApp</h3>
+          <p>Responde dudas, da precios, toma pedidos y agenda citas a cualquier hora. Te pasa la conversación cuando hace falta una persona.</p>
+          <a class="service-link" href="#contacto">Ver servicio</a>
+        </article>
+
+        <article class="card service">
+          <div class="service-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg></span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h3>CRM con IA</h3>
+          <p>Un tablero con tus clientes, pedidos y mensajes en un solo lugar. Te avisa cuando llega un pago o un pedido nuevo.</p>
+          <a class="service-link" href="#contacto">Ver servicio</a>
+        </article>
+
+        <article class="card service">
+          <div class="service-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg></span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h3>Automatización de procesos</h3>
+          <p>Flujos automáticos que hacen solos el trabajo repetitivo: registrar ventas, mandar recordatorios, mover datos entre tus apps.</p>
+          <a class="service-link" href="#contacto">Ver servicio</a>
+        </article>
+
+        <article class="card service">
+          <div class="service-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h3>Perfil de Google</h3>
+          <p>Tu negocio en Google Maps con fotos, horarios y reseñas, para que te encuentren los clientes de tu zona.</p>
+          <a class="service-link" href="#contacto">Ver servicio</a>
+        </article>
+
+        <article class="card service">
+          <div class="service-top"><span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.8 5.6v5.6c0 4.3 3 7.6 7.2 9.2 4.2-1.6 7.2-4.9 7.2-9.2V5.6z"/><path d="m9 11.8 2.1 2.1 4-4.2"/></svg></span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h3>Redes e infraestructura</h3>
+          <p>Servidores, VPN y redes seguras para negocios que necesitan algo más que una página.</p>
+          <a class="service-link" href="#contacto">Ver servicio</a>
+        </article>
+      </div>
+
+      <div class="cta-band">
+        <div class="cta-band-text">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+          <div>
+            <b>El resultado: más clientes, menos trabajo, más ingresos.</b>
+            <small>Todo conectado: el sitio atrae, el agente atiende y el CRM ordena.</small>
+          </div>
+        </div>
+        <a class="btn btn-light btn-sm" href="#contacto">Quiero mi prueba gratis <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 MÉTODO -->
+  <section class="section" id="metodo">
+    <div class="wrap method-grid">
+      <div class="method-left">
+        <p class="kicker">03 / Cómo trabajo</p>
+        <h2 class="display h2">Primero entiendo tu negocio.<br><span class="dim">Después construyo.</span></h2>
+        <p class="lede">No instalo herramientas genéricas. Diseño un sistema que encaja con cómo vendes hoy.</p>
+        <a class="link-arrow" href="#prueba">Ver cómo es la prueba gratis <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <div><h3>Entender</h3><p>Con unas preguntas cortas entiendo cómo te llegan los clientes y dónde se pierde tiempo.</p></div>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <div><h3>Probar</h3><p>En 2 o 3 días te muestro funcionando lo que más te urge, antes de que pagues.</p></div>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <div><h3>Implementar</h3><p>Construyo el sitio, el agente y el CRM, y te enseño a usarlos.</p></div>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <div><h3>Optimizar</h3><p>Cada mes reviso cómo responde el agente y ajusto lo que haga falta.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 CASOS -->
+  <section class="section" id="casos">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="kicker">04 / Casos reales</p>
+          <h2 class="display h2">No te vendo una promesa.<br><span class="dim">Uso estos sistemas</span> en mis propios negocios.</h2>
+        </div>
+        <a class="link-arrow" data-msg="Hola, quiero probar el agente de demostración." href="https://wa.me/529624017470" target="_blank" rel="noopener">Probar el demo <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <article class="case-card">
+        <div class="case-main">
+          <p class="case-tag">Remesas Ya · Envíos de dinero</p>
+          <h3 class="display">Un agente de WhatsApp que atiende a los clientes de principio a fin.</h3>
+          <p>Cotiza el envío, explica cómo pagar, lee la foto del comprobante, lo compara con el aviso del banco y pasa el envío a la columna correcta del CRM. Si algo no cuadra, avisa a una persona. Construido con automatizaciones e IA y atendiendo clientes reales todos los días.</p>
+          <div class="case-stats">
+            <div><b>Hasta 50</b><span>conversaciones al día</span></div>
+            <div><b>3 países</b><span>Guyana, México y EE. UU.</span></div>
+            <div><b>Voz y foto</b><span>entiende notas de voz y lee comprobantes</span></div>
+          </div>
+        </div>
+        <aside class="case-side">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.4 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.4-3.8-8.5S9.5 5.9 12 3.5z"/></svg></span>
+          <b>Infraestructura de red</b>
+          <p>Servicio de VPN en producción. Administro una red de servidores con firewall y monitoreo que da servicio a clientes en otro país.</p>
+        </aside>
+      </article>
+
+      <div class="cta-band">
+        <div class="cta-band-text">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7L4 20l1.4-4.3A8 8 0 1 1 20.5 11.5z"/></svg></span>
+          <div>
+            <b>Pruébalo tú mismo.</b>
+            <small>Escríbele a mi agente de demostración y ve cómo atendería a tus clientes.</small>
+          </div>
+        </div>
+        <a class="btn btn-light btn-sm" data-msg="Hola, quiero probar el agente de demostración." href="https://wa.me/529624017470" target="_blank" rel="noopener">Abrir demo en WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PRUEBA GRATIS -->
+  <section class="section" id="prueba">
+    <div class="wrap method-grid">
+      <div class="method-left">
+        <p class="kicker">05 / Prueba gratis</p>
+        <h2 class="display h2">Antes de que pagues,<br><span class="dim">lo ves funcionando.</span></h2>
+        <p class="lede">Te hago unas preguntas cortas sobre tu negocio y en 2 o 3 días te muestro una prueba funcionando, con datos de ejemplo.</p>
+        <div class="card prueba-lleva">
+          <h3>Te llevas</h3>
+          <ul class="contact-facts lista">
+            <li><span aria-hidden="true">✓</span> Una prueba funcionando de lo que más te urge</li>
+            <li><span aria-hidden="true">✓</span> Ver cómo le contestaría el agente a tus clientes</li>
+            <li><span aria-hidden="true">✓</span> Saber qué paquete te conviene y cuánto cuesta</li>
+          </ul>
+          <p><b>Gratis y sin compromiso.</b> La prueba no cuesta nada. Si no te convence, no pasa nada y no pagas.</p>
+        </div>
+        <a class="btn btn-light" href="#contacto">Quiero mi prueba gratis <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <div><h3>Me cuentas</h3><p>Contestas 7 preguntas en 5 a 7 minutos: por WhatsApp, en un PDF o en una llamada.</p></div>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <div><h3>La armo</h3><p>Armo la prueba con tu giro: el agente contestando, tus pedidos ordenados o tu sitio.</p></div>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <div><h3>La pruebas</h3><p>Le escribes como si fueras cliente y ves cómo responde.</p></div>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <div><h3>Decides</h3><p>Si te convence, la dejamos lista con tus datos, tus fotos y tu logo.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 06 LA DIFERENCIA -->
+  <section class="section" id="diferencia">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">06 / La diferencia</p>
+        <h2 class="display h2">No te vendo una página.<br><span class="dim">Te armo un sistema</span> que trabaja por ti.</h2>
+        <p class="lede">Muchos venden el sitio web y desaparecen. Yo conecto el sitio, el WhatsApp y el CRM para que cada mensaje termine en una venta registrada, y sigo ajustándolo cada mes. Y no son promesas: es lo mismo que uso en mis negocios.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 PAQUETES -->
+  <section class="section" id="paquetes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">07 / Paquetes</p>
+        <h2 class="display h2">Precios claros.<br><span class="dim">Un pago de instalación</span> y una mensualidad sin plazo forzoso.</h2>
+        <p class="lede">Empiezas con lo que necesitas hoy y subes de paquete cuando quieras. Todos incluyen hosting, mantenimiento y cambios pequeños cada mes.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Arranque</h3>
+          <p class="plan-for">Para que te encuentren.</p>
+          <p class="price"><b>$2,500</b><span class="price-sub">instalación + <b>$299</b> al mes</span></p>
+          <ul>
+            <li>Sitio web con el diseño de tu giro</li>
+            <li>Dominio a tu nombre y hosting</li>
+            <li>Perfil de Google creado u optimizado</li>
+            <li>Logo sencillo si no tienes uno</li>
+            <li>Botón de WhatsApp y de llamada</li>
+            <li>Cambios pequeños cada mes</li>
+          </ul>
+          <a class="btn btn-dark full" href="#contacto">Empezar con Arranque</a>
+        </article>
+
+        <article class="plan">
+          <h3>Negocio</h3>
+          <p class="plan-for">Para que no se te escape nadie.</p>
+          <p class="price"><b>$3,500</b><span class="price-sub">instalación + <b>$499</b> al mes</span></p>
+          <ul>
+            <li>Todo lo del paquete Arranque</li>
+            <li>CRM adaptado a tu giro: pedidos, citas o cotizaciones</li>
+            <li>Avisos al celular cuando entra algo nuevo</li>
+            <li>Petición de reseñas automática después de cada venta</li>
+            <li>Reporte mensual con tus números</li>
+          </ul>
+          <a class="btn btn-dark full" href="#contacto">Empezar con Negocio</a>
+        </article>
+
+        <article class="plan featured">
+          <span class="plan-badge">Lo mismo que uso en mis negocios</span>
+          <h3>Pro con IA</h3>
+          <p class="plan-for">Para que te atiendan aunque no estés.</p>
+          <p class="price"><b>$6,000</b><span class="price-sub">instalación + desde <b>$1,200</b> al mes</span></p>
+          <ul>
+            <li>Todo lo del paquete Negocio</li>
+            <li>Agente de IA en tu WhatsApp conectado al CRM: da tus servicios o menú, toma pedidos o citas y te pasa la conversación cuando hace falta</li>
+            <li>Reconoce a tus clientes de siempre</li>
+            <li>Recordatorios y mensajes a clientes que dejaron de comprar</li>
+            <li>4 publicaciones al mes en tu perfil de Google</li>
+            <li>Consumo de WhatsApp e IA incluido, con tope</li>
+          </ul>
+          <a class="btn btn-light full" href="#contacto">Quiero mi prueba gratis</a>
+        </article>
+      </div>
+
+      <div class="cta-band">
+        <div class="cta-band-text">
+          <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.4-1.4"/></svg></span>
+          <div>
+            <b>¿Algo más grande?</b>
+            <small>Automatizaciones a la medida entre tus sistemas, integraciones, redes, servidores y VPN. Te cotizo después de conocer tu negocio.</small>
+          </div>
+        </div>
+        <a class="btn btn-dark btn-sm" data-msg="Hola, quiero una cotización a la medida." href="https://wa.me/529624017470" target="_blank" rel="noopener">Pedir cotización <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <p class="plans-note">Precios en pesos mexicanos. Instalación con 50% de anticipo. El logo sencillo va incluido en todos los paquetes. Extras: sesión de fotos, menú o catálogo digital y anuncios en Facebook o Google.</p>
+    </div>
+  </section>
+
+  <!-- 06 PREGUNTAS -->
+  <section class="section" id="preguntas">
+    <div class="wrap faq-grid">
+      <div class="faq-left">
+        <p class="kicker">08 / Preguntas</p>
+        <h2 class="display h2">¿Alguna duda?</h2>
+        <p class="lede">Empezar es más fácil de lo que piensas.</p>
+        <a class="link-arrow" href="https://wa.me/529624017470" target="_blank" rel="noopener">Escríbeme por WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>¿Por qué una prueba gratis?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Porque así ves funcionando lo que te vamos a hacer antes de pagar. Si no te sirve, no pierdes nada ni pagas por cosas que no vas a usar.</p>
+        </details>
+        <details>
+          <summary>¿Tengo que dejar de usar lo que ya uso?<span class="plus" aria-hidden="true"></span></summary>
+          <p>No. Me conecto a lo que ya tienes (WhatsApp, Google Sheets, tu correo, tu sistema de ventas) y lo hago trabajar junto.</p>
+        </details>
+        <details>
+          <summary>¿Necesito saber de tecnología?<span class="plus" aria-hidden="true"></span></summary>
+          <p>No. Yo me encargo de todo lo técnico y te dejo un sistema fácil de usar, con botones en lugar de configuraciones. Te enseño a usarlo y quedo disponible para dudas.</p>
+        </details>
+        <details>
+          <summary>¿El agente de IA reemplaza a mi personal?<span class="plus" aria-hidden="true"></span></summary>
+          <p>No. Se encarga de lo repetitivo (precios, horarios, pedidos, citas) y te pasa la conversación cuando hace falta una persona. Tu equipo atiende lo importante.</p>
+        </details>
+        <details>
+          <summary>¿Tengo que cambiar mi número de WhatsApp?<span class="plus" aria-hidden="true"></span></summary>
+          <p>No. Puedes seguir usando tu mismo número desde tu celular mientras el agente responde en automático.</p>
+        </details>
+        <details>
+          <summary>¿Sirve para mi tipo de negocio?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Si recibes clientes por WhatsApp, redes o teléfono, casi seguro que sí: restaurantes, tiendas, servicios, proveedores, transporte. Con la prueba ves tú mismo si te conviene o no.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda en estar listo?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Un sitio queda en línea en unos 3 días. Con CRM y agente de IA, alrededor de una semana, según lo que necesite tu negocio.</p>
+        </details>
+        <details>
+          <summary>¿Hay contrato forzoso?<span class="plus" aria-hidden="true"></span></summary>
+          <p>No. Pagas la instalación una vez y la mensualidad mes a mes. Si un día quieres cancelar, cancelas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final-cta">
+    <div class="final-glow" aria-hidden="true"></div>
+    <div class="wrap final-inner">
+      <p class="kicker center">Cerca, incluso a kilómetros</p>
+      <h2 class="display final-title">Tu gente.<br><span class="grad2">Tu negocio. Tu libertad.</span></h2>
+      <p class="lede center">Todo empieza con una conversación.</p>
+      <a class="btn btn-light" href="#contacto">Quiero mi prueba gratis <span aria-hidden="true">↗</span></a>
+      <div class="giant-word" aria-hidden="true">online</div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section" id="contacto">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="kicker">09 / Empecemos</p>
+        <h2 class="display h2">Si quieres que tu negocio atienda solo,<br><span class="dim">necesitas un sistema.</span></h2>
+        <p class="lede">Escríbeme por donde te quede más cómodo. Te respondo en menos de 24 horas y agendamos la llamada gratis.</p>
+
+        <div class="contact-cards">
+          <a class="contact-card" href="https://wa.me/529624017470" target="_blank" rel="noopener">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7L4 20l1.4-4.3A8 8 0 1 1 20.5 11.5z"/></svg></span>
+            <div><b>WhatsApp</b><small>La vía más rápida: te contesto el mismo día. El chat se abre con un saludo ya escrito.</small></div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-card" href="mailto:onlinefreedom.proyect@gmail.com">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></span>
+            <div><b>Correo</b><small>onlinefreedom.proyect@gmail.com</small></div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="qr">
+          <svg role="img" aria-label="Código QR para abrir el chat de WhatsApp" width="92" height="92" viewBox="0 0 43 43" style="background: #FFFFFF; border-radius: 12px; padding: 6px"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM12,1H13V2H12zM13,1H14V2H13zM14,1H15V2H14zM15,1H16V2H15zM16,1H17V2H16zM17,1H18V2H17zM20,1H21V2H20zM21,1H22V2H21zM22,1H23V2H22zM23,1H24V2H23zM24,1H25V2H24zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM32,1H33V2H32zM33,1H34V2H33zM35,1H36V2H35zM36,1H37V2H36zM37,1H38V2H37zM38,1H39V2H38zM39,1H40V2H39zM40,1H41V2H40zM41,1H42V2H41zM1,2H2V3H1zM7,2H8V3H7zM11,2H12V3H11zM15,2H16V3H15zM18,2H19V3H18zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM27,2H28V3H27zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM33,2H34V3H33zM35,2H36V3H35zM41,2H42V3H41zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM20,3H21V4H20zM22,3H23V4H22zM23,3H24V4H23zM28,3H29V4H28zM30,3H31V4H30zM32,3H33V4H32zM35,3H36V4H35zM37,3H38V4H37zM38,3H39V4H38zM39,3H40V4H39zM41,3H42V4H41zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM16,4H17V5H16zM17,4H18V5H17zM18,4H19V5H18zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM26,4H27V5H26zM29,4H30V5H29zM31,4H32V5H31zM32,4H33V5H32zM35,4H36V5H35zM37,4H38V5H37zM38,4H39V5H38zM39,4H40V5H39zM41,4H42V5H41zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM21,5H22V6H21zM24,5H25V6H24zM27,5H28V6H27zM28,5H29V6H28zM31,5H32V6H31zM35,5H36V6H35zM37,5H38V6H37zM38,5H39V6H38zM39,5H40V6H39zM41,5H42V6H41zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM19,6H20V7H19zM20,6H21V7H20zM21,6H22V7H21zM25,6H26V7H25zM28,6H29V7H28zM29,6H30V7H29zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM33,6H34V7H33zM35,6H36V7H35zM41,6H42V7H41zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM29,7H30V8H29zM31,7H32V8H31zM33,7H34V8H33zM35,7H36V8H35zM36,7H37V8H36zM37,7H38V8H37zM38,7H39V8H38zM39,7H40V8H39zM40,7H41V8H40zM41,7H42V8H41zM10,8H11V9H10zM11,8H12V9H11zM12,8H13V9H12zM14,8H15V9H14zM15,8H16V9H15zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM23,8H24V9H23zM24,8H25V9H24zM27,8H28V9H27zM28,8H29V9H28zM30,8H31V9H30zM31,8H32V9H31zM33,8H34V9H33zM1,9H2V10H1zM4,9H5V10H4zM6,9H7V10H6zM7,9H8V10H7zM9,9H10V10H9zM12,9H13V10H12zM17,9H18V10H17zM19,9H20V10H19zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM26,9H27V10H26zM29,9H30V10H29zM32,9H33V10H32zM33,9H34V10H33zM34,9H35V10H34zM36,9H37V10H36zM2,10H3V11H2zM5,10H6V11H5zM6,10H7V11H6zM9,10H10V11H9zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM18,10H19V11H18zM19,10H20V11H19zM22,10H23V11H22zM23,10H24V11H23zM26,10H27V11H26zM27,10H28V11H27zM30,10H31V11H30zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM38,10H39V11H38zM39,10H40V11H39zM40,10H41V11H40zM41,10H42V11H41zM1,11H2V12H1zM4,11H5V12H4zM6,11H7V12H6zM7,11H8V12H7zM8,11H9V12H8zM10,11H11V12H10zM11,11H12V12H11zM13,11H14V12H13zM15,11H16V12H15zM17,11H18V12H17zM19,11H20V12H19zM20,11H21V12H20zM23,11H24V12H23zM25,11H26V12H25zM27,11H28V12H27zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM36,11H37V12H36zM37,11H38V12H37zM38,11H39V12H38zM39,11H40V12H39zM1,12H2V13H1zM2,12H3V13H2zM3,12H4V13H3zM6,12H7V13H6zM9,12H10V13H9zM10,12H11V13H10zM12,12H13V13H12zM14,12H15V13H14zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM26,12H27V13H26zM27,12H28V13H27zM28,12H29V13H28zM29,12H30V13H29zM31,12H32V13H31zM35,12H36V13H35zM39,12H40V13H39zM41,12H42V13H41zM2,13H3V14H2zM4,13H5V14H4zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM13,13H14V14H13zM18,13H19V14H18zM21,13H22V14H21zM22,13H23V14H22zM26,13H27V14H26zM27,13H28V14H27zM29,13H30V14H29zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM34,13H35V14H34zM35,13H36V14H35zM36,13H37V14H36zM38,13H39V14H38zM41,13H42V14H41zM1,14H2V15H1zM2,14H3V15H2zM4,14H5V15H4zM5,14H6V15H5zM8,14H9V15H8zM9,14H10V15H9zM15,14H16V15H15zM16,14H17V15H16zM18,14H19V15H18zM21,14H22V15H21zM22,14H23V15H22zM24,14H25V15H24zM27,14H28V15H27zM29,14H30V15H29zM30,14H31V15H30zM32,14H33V15H32zM33,14H34V15H33zM34,14H35V15H34zM36,14H37V15H36zM38,14H39V15H38zM40,14H41V15H40zM1,15H2V16H1zM4,15H5V16H4zM5,15H6V16H5zM7,15H8V16H7zM8,15H9V16H8zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM14,15H15V16H14zM17,15H18V16H17zM18,15H19V16H18zM19,15H20V16H19zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM27,15H28V16H27zM31,15H32V16H31zM35,15H36V16H35zM36,15H37V16H36zM37,15H38V16H37zM40,15H41V16H40zM41,15H42V16H41zM1,16H2V17H1zM2,16H3V17H2zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM12,16H13V17H12zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM21,16H22V17H21zM22,16H23V17H22zM24,16H25V17H24zM26,16H27V17H26zM27,16H28V17H27zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM35,16H36V17H35zM40,16H41V17H40zM41,16H42V17H41zM4,17H5V18H4zM7,17H8V18H7zM8,17H9V18H8zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM16,17H17V18H16zM18,17H19V18H18zM22,17H23V18H22zM23,17H24V18H23zM25,17H26V18H25zM27,17H28V18H27zM30,17H31V18H30zM31,17H32V18H31zM32,17H33V18H32zM33,17H34V18H33zM36,17H37V18H36zM38,17H39V18H38zM40,17H41V18H40zM4,18H5V19H4zM5,18H6V19H5zM6,18H7V19H6zM8,18H9V19H8zM9,18H10V19H9zM11,18H12V19H11zM16,18H17V19H16zM18,18H19V19H18zM19,18H20V19H19zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM29,18H30V19H29zM32,18H33V19H32zM35,18H36V19H35zM36,18H37V19H36zM41,18H42V19H41zM1,19H2V20H1zM4,19H5V20H4zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM10,19H11V20H10zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM18,19H19V20H18zM23,19H24V20H23zM26,19H27V20H26zM30,19H31V20H30zM31,19H32V20H31zM34,19H35V20H34zM37,19H38V20H37zM38,19H39V20H38zM40,19H41V20H40zM41,19H42V20H41zM2,20H3V21H2zM5,20H6V21H5zM6,20H7V21H6zM9,20H10V21H9zM10,20H11V21H10zM13,20H14V21H13zM17,20H18V21H17zM21,20H22V21H21zM22,20H23V21H22zM26,20H27V21H26zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM35,20H36V21H35zM36,20H37V21H36zM38,20H39V21H38zM1,21H2V22H1zM2,21H3V22H2zM3,21H4V22H3zM5,21H6V22H5zM7,21H8V22H7zM8,21H9V22H8zM9,21H10V22H9zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM16,21H17V22H16zM18,21H19V22H18zM21,21H22V22H21zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM29,21H30V22H29zM34,21H35V22H34zM35,21H36V22H35zM38,21H39V22H38zM39,21H40V22H39zM40,21H41V22H40zM2,22H3V23H2zM4,22H5V23H4zM8,22H9V23H8zM9,22H10V23H9zM11,22H12V23H11zM13,22H14V23H13zM14,22H15V23H14zM15,22H16V23H15zM16,22H17V23H16zM18,22H19V23H18zM22,22H23V23H22zM23,22H24V23H23zM25,22H26V23H25zM26,22H27V23H26zM30,22H31V23H30zM33,22H34V23H33zM34,22H35V23H34zM40,22H41V23H40zM41,22H42V23H41zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM6,23H7V24H6zM7,23H8V24H7zM13,23H14V24H13zM15,23H16V24H15zM18,23H19V24H18zM20,23H21V24H20zM23,23H24V24H23zM26,23H27V24H26zM29,23H30V24H29zM31,23H32V24H31zM32,23H33V24H32zM37,23H38V24H37zM39,23H40V24H39zM40,23H41V24H40zM1,24H2V25H1zM3,24H4V25H3zM5,24H6V25H5zM6,24H7V25H6zM12,24H13V25H12zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM19,24H20V25H19zM20,24H21V25H20zM22,24H23V25H22zM25,24H26V25H25zM26,24H27V25H26zM31,24H32V25H31zM35,24H36V25H35zM38,24H39V25H38zM39,24H40V25H39zM40,24H41V25H40zM41,24H42V25H41zM1,25H2V26H1zM2,25H3V26H2zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM8,25H9V26H8zM9,25H10V26H9zM10,25H11V26H10zM11,25H12V26H11zM12,25H13V26H12zM15,25H16V26H15zM17,25H18V26H17zM18,25H19V26H18zM19,25H20V26H19zM22,25H23V26H22zM23,25H24V26H23zM26,25H27V26H26zM27,25H28V26H27zM29,25H30V26H29zM30,25H31V26H30zM31,25H32V26H31zM32,25H33V26H32zM33,25H34V26H33zM34,25H35V26H34zM35,25H36V26H35zM38,25H39V26H38zM40,25H41V26H40zM2,26H3V27H2zM3,26H4V27H3zM6,26H7V27H6zM8,26H9V27H8zM10,26H11V27H10zM13,26H14V27H13zM14,26H15V27H14zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM20,26H21V27H20zM22,26H23V27H22zM27,26H28V27H27zM30,26H31V27H30zM32,26H33V27H32zM34,26H35V27H34zM38,26H39V27H38zM2,27H3V28H2zM3,27H4V28H3zM7,27H8V28H7zM9,27H10V28H9zM12,27H13V28H12zM14,27H15V28H14zM16,27H17V28H16zM18,27H19V28H18zM19,27H20V28H19zM21,27H22V28H21zM22,27H23V28H22zM23,27H24V28H23zM24,27H25V28H24zM30,27H31V28H30zM33,27H34V28H33zM34,27H35V28H34zM35,27H36V28H35zM37,27H38V28H37zM40,27H41V28H40zM41,27H42V28H41zM5,28H6V29H5zM13,28H14V29H13zM16,28H17V29H16zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM20,28H21V29H20zM22,28H23V29H22zM24,28H25V29H24zM26,28H27V29H26zM28,28H29V29H28zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM33,28H34V29H33zM37,28H38V29H37zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM7,29H8V30H7zM10,29H11V30H10zM14,29H15V30H14zM16,29H17V30H16zM17,29H18V30H17zM18,29H19V30H18zM20,29H21V30H20zM22,29H23V30H22zM23,29H24V30H23zM24,29H25V30H24zM25,29H26V30H25zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM31,29H32V30H31zM34,29H35V30H34zM36,29H37V30H36zM40,29H41V30H40zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM12,30H13V31H12zM13,30H14V31H13zM15,30H16V31H15zM16,30H17V31H16zM17,30H18V31H17zM20,30H21V31H20zM21,30H22V31H21zM22,30H23V31H22zM25,30H26V31H25zM26,30H27V31H26zM29,30H30V31H29zM31,30H32V31H31zM35,30H36V31H35zM36,30H37V31H36zM39,30H40V31H39zM40,30H41V31H40zM41,30H42V31H41zM1,31H2V32H1zM6,31H7V32H6zM7,31H8V32H7zM8,31H9V32H8zM10,31H11V32H10zM18,31H19V32H18zM19,31H20V32H19zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM33,31H34V32H33zM37,31H38V32H37zM38,31H39V32H38zM39,31H40V32H39zM40,31H41V32H40zM41,31H42V32H41zM8,32H9V33H8zM9,32H10V33H9zM10,32H11V33H10zM13,32H14V33H13zM14,32H15V33H14zM16,32H17V33H16zM18,32H19V33H18zM19,32H20V33H19zM22,32H23V33H22zM23,32H24V33H23zM25,32H26V33H25zM30,32H31V33H30zM31,32H32V33H31zM32,32H33V33H32zM34,32H35V33H34zM36,32H37V33H36zM37,32H38V33H37zM38,32H39V33H38zM40,32H41V33H40zM1,33H2V34H1zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM16,33H17V34H16zM22,33H23V34H22zM26,33H27V34H26zM28,33H29V34H28zM30,33H31V34H30zM33,33H34V34H33zM34,33H35V34H34zM35,33H36V34H35zM36,33H37V34H36zM37,33H38V34H37zM38,33H39V34H38zM39,33H40V34H39zM40,33H41V34H40zM9,34H10V35H9zM12,34H13V35H12zM13,34H14V35H13zM14,34H15V35H14zM15,34H16V35H15zM18,34H19V35H18zM19,34H20V35H19zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM32,34H33V35H32zM33,34H34V35H33zM37,34H38V35H37zM38,34H39V35H38zM41,34H42V35H41zM1,35H2V36H1zM2,35H3V36H2zM3,35H4V36H3zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM7,35H8V36H7zM10,35H11V36H10zM12,35H13V36H12zM16,35H17V36H16zM17,35H18V36H17zM19,35H20V36H19zM20,35H21V36H20zM22,35H23V36H22zM23,35H24V36H23zM25,35H26V36H25zM26,35H27V36H26zM27,35H28V36H27zM31,35H32V36H31zM33,35H34V36H33zM35,35H36V36H35zM37,35H38V36H37zM38,35H39V36H38zM1,36H2V37H1zM7,36H8V37H7zM9,36H10V37H9zM11,36H12V37H11zM12,36H13V37H12zM19,36H20V37H19zM20,36H21V37H20zM26,36H27V37H26zM31,36H32V37H31zM32,36H33V37H32zM33,36H34V37H33zM37,36H38V37H37zM39,36H40V37H39zM40,36H41V37H40zM1,37H2V38H1zM3,37H4V38H3zM4,37H5V38H4zM5,37H6V38H5zM7,37H8V38H7zM10,37H11V38H10zM11,37H12V38H11zM13,37H14V38H13zM16,37H17V38H16zM17,37H18V38H17zM19,37H20V38H19zM21,37H22V38H21zM27,37H28V38H27zM29,37H30V38H29zM30,37H31V38H30zM33,37H34V38H33zM34,37H35V38H34zM35,37H36V38H35zM36,37H37V38H36zM37,37H38V38H37zM41,37H42V38H41zM1,38H2V39H1zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM7,38H8V39H7zM9,38H10V39H9zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM14,38H15V39H14zM15,38H16V39H15zM18,38H19V39H18zM19,38H20V39H19zM20,38H21V39H20zM22,38H23V39H22zM23,38H24V39H23zM25,38H26V39H25zM27,38H28V39H27zM28,38H29V39H28zM32,38H33V39H32zM34,38H35V39H34zM35,38H36V39H35zM37,38H38V39H37zM41,38H42V39H41zM1,39H2V40H1zM3,39H4V40H3zM4,39H5V40H4zM5,39H6V40H5zM7,39H8V40H7zM10,39H11V40H10zM15,39H16V40H15zM16,39H17V40H16zM17,39H18V40H17zM18,39H19V40H18zM21,39H22V40H21zM23,39H24V40H23zM24,39H25V40H24zM26,39H27V40H26zM29,39H30V40H29zM33,39H34V40H33zM37,39H38V40H37zM39,39H40V40H39zM40,39H41V40H40zM41,39H42V40H41zM1,40H2V41H1zM7,40H8V41H7zM10,40H11V41H10zM11,40H12V41H11zM12,40H13V41H12zM21,40H22V41H21zM22,40H23V41H22zM24,40H25V41H24zM26,40H27V41H26zM30,40H31V41H30zM32,40H33V41H32zM33,40H34V41H33zM34,40H35V41H34zM35,40H36V41H35zM36,40H37V41H36zM38,40H39V41H38zM40,40H41V41H40zM1,41H2V42H1zM2,41H3V42H2zM3,41H4V42H3zM4,41H5V42H4zM5,41H6V42H5zM6,41H7V42H6zM7,41H8V42H7zM9,41H10V42H9zM10,41H11V42H10zM11,41H12V42H11zM13,41H14V42H13zM16,41H17V42H16zM18,41H19V42H18zM19,41H20V42H19zM22,41H23V42H22zM27,41H28V42H27zM30,41H31V42H30zM33,41H34V42H33zM36,41H37V42H36zM37,41H38V42H37zM40,41H41V42H40z" fill="#0A1626"></path></svg>
+          <span>¿Estás en la computadora? Escanéalo con tu celular.</span>
+        </div>
+
+        <ul class="contact-facts">
+          <li><span aria-hidden="true">✓</span> Respuesta en menos de 24 h</li>
+          <li><span aria-hidden="true">✓</span> Prueba gratis en 2 o 3 días</li>
+          <li><span aria-hidden="true">✓</span> Saltillo y todo México</li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="form">
+        <input class="trampa" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <h3>Cuéntame de tu negocio</h3>
+        <p class="form-note">Al enviar se abre WhatsApp con tus datos ya escritos, listos para mandar.</p>
+
+        <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+        <label>Tu WhatsApp<input name="whatsapp" inputmode="tel" autocomplete="tel" required placeholder="962 000 0000"></label>
+        <label>Correo (opcional)<input name="correo" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
+        <label>Tipo de negocio
+          <select name="giro">
+            <option value="">Elige una opción</option>
+            <option>Restaurante o comida</option>
+            <option>Tienda o comercio</option>
+            <option>Salud y belleza</option>
+            <option>Servicios profesionales</option>
+            <option>Industria o proveedor</option>
+            <option>Fletes, mudanzas o transporte</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>¿Cuál es tu mayor reto hoy?<textarea name="reto" rows="3" required placeholder="No llenar, contestar mensajes, ordenar pedidos…"></textarea></label>
+
+        <label class="check"><input type="checkbox" required> Acepto el <a href="#aviso">aviso de privacidad</a></label>
+
+        <button class="btn btn-light full" type="submit">Enviar por WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="form-fine">Tus datos solo se usan para responderte. No los comparto con nadie.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="aviso">
+  <div class="wrap footer-top">
+    <div>
+      <a class="brand" href="#top" aria-label="Onlinefreedom">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="27" height="31">
+        <span class="brand-word">online<em>freedom</em></span>
+      </a>
+      <p class="footer-tag">IA y automatización para negocios · Saltillo, Coahuila</p>
+    </div>
+    <nav class="footer-nav" aria-label="Enlaces del pie">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Cómo trabajo</a>
+      <a href="#casos">Casos</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Onlinefreedom</span>
+    <span class="footer-legal"><a href="#aviso">Aviso de privacidad</a><a href="#aviso">Términos</a></span>
+    <div class="footer-actions">
+      <a class="btn btn-light btn-sm" href="#contacto">Quiero mi prueba gratis</a>
+      <a class="btn btn-dark btn-sm" href="https://wa.me/529624017470" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
 </footer>
 
-<!-- Botón flotante de WhatsApp -->
-<nav class="barra-movil" aria-label="Contacto rápido">
-<a href="#contacto" style="background: #22D3A6; color: #06231C">Quiero mi prueba gratis</a>
-<a href="https://wa.me/529624017470" style="background: #0F2238; color: #FFFFFF">WhatsApp</a>
-</nav>
-<a class="flotante" href="https://wa.me/529624017470" aria-label="Escribir por WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 20; width: 60px; height: 60px; border-radius: 50%; background: #0B7A5F; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(10,22,38,0.28)">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>
-</a>
-
-</div>
-<script>
-/* CONFIG: cambia aqui tu numero (con 52, sin espacios) y tu correo */
-const WHATSAPP = "529624017470";
-const CORREO = "onlinefreedom.proyect@gmail.com";
-/* CRM: cada solicitud del formulario se anota sola en el tablero Ventas */
-const CRM = {
-  url: "https://uvfjtsjroydvhjpgvmdu.supabase.co",
-  llave: "sb_publishable_IdXNIhavHl-GbnYiwuVIzw_T1BFdHYs",
-  cuenta: "52bbe7a4-e6e2-41bb-aacd-a4045e15325a"
-};
-function anotarEnCrm(datos) {
-  if (!CRM.cuenta || CRM.cuenta === "CUENTA_PENDIENTE") return;
-  try {
-    fetch(CRM.url + "/rest/v1/rpc/diagnostico_solicitar", {
-      method: "POST",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", apikey: CRM.llave, Authorization: "Bearer " + CRM.llave },
-      body: JSON.stringify({ p_account: CRM.cuenta, p: datos })
-    }).catch(function () {});
-  } catch (err) {}
-}
-document.getElementById("contacto-form").addEventListener("submit", function (e) {
-  e.preventDefault();
-  const f = new FormData(this);
-  if (f.get("sitio")) return; // trampa anti-spam
-  const folio = "OF-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-  const giro = f.get("tipo") === "Elige una opción" ? "" : f.get("tipo");
-  anotarEnCrm({
-    origen: "web", folio: folio, nombre: f.get("nombre"), telefono: f.get("whatsapp"),
-    correo: f.get("correo"), giro: giro, reto: f.get("reto")
-  });
-  const txt = "Hola, quiero mi prueba gratis (folio " + folio + ").\n" +
-    "Nombre: " + f.get("nombre") + "\n" +
-    "WhatsApp: " + f.get("whatsapp") + "\n" +
-    (f.get("correo") ? "Correo: " + f.get("correo") + "\n" : "") +
-    (giro ? "Negocio: " + giro + "\n" : "") +
-    "Mayor reto: " + f.get("reto");
-  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt), "_blank");
-});
-document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
-  const msg = a.dataset.msg || "Hola, quiero información sobre sus servicios.";
-  a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
-  a.target = "_blank"; a.rel = "noopener";
-});
-
-/* ===== Efectos ===== */
-(function () {
-  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // barra que se marca al bajar
-  const top = document.getElementById("top");
-  let tick = false;
-  const onScroll = () => { tick = false; top.classList.toggle("solid", (window.scrollY || 0) > 10); };
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
-
-  // tarjetas que se elevan
-  document.querySelectorAll('section div[style*="border-radius: 18px"], section div[style*="border-radius: 20px"], section article, section div[style*="padding: 28px; border-radius: 16px"], section ol > li, section div[style*="padding: 24px; border-radius: 16px"]').forEach(el => el.classList.add("lift"));
-
-  // conversacion animada
-  const chat = document.getElementById("chat");
-  const box = chat.querySelector(".msg").parentElement;
-  const msgs = [...box.querySelectorAll(".msg")];
-  let timers = [];
-  box.style.minHeight = box.offsetHeight + "px";
-  function play() {
-    timers.forEach(clearTimeout); timers = [];
-    box.querySelectorAll(".escribe").forEach(e => e.remove());
-    chat.classList.add("chat-anim");
-    msgs.forEach(m => { m.classList.remove("ver"); m.classList.add("oculto"); });
-    let t = 600;
-    msgs.forEach(m => {
-      const esBot = m.classList.contains("bot");
-      if (esBot) {
-        const dots = document.createElement("span");
-        dots.className = "escribe"; dots.setAttribute("aria-hidden", "true"); dots.innerHTML = "<i></i><i></i><i></i>";
-        timers.push(setTimeout(() => box.insertBefore(dots, m), t));
-        t += 1300;
-        timers.push(setTimeout(() => dots.remove(), t));
-      }
-      timers.push(setTimeout(() => { m.classList.remove("oculto"); requestAnimationFrame(() => m.classList.add("ver")); }, t));
-      t += esBot ? 900 : 1100;
-    });
-  }
-  if (!reduce) play();
-  document.getElementById("replay").addEventListener("click", () => { if (!reduce) play(); });
-
-
-  // contadores de la franja
-  const nums = document.querySelectorAll(".num[data-n]");
-  if ("IntersectionObserver" in window && !reduce) {
-    nums.forEach(b => b.textContent = "0");
-    const cio = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return; cio.disconnect();
-      nums.forEach(b => { const end = +b.dataset.n, t0 = performance.now(), dur = 1400;
-        const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(step); };
-        requestAnimationFrame(step); });
-    }, { threshold: 0.4 });
-    cio.observe(document.querySelector(".hero-stats"));
-  }
-
-  // movimiento suave de la conversacion al bajar
-  const cw = document.getElementById("chatWrap");
-  if (!reduce) addEventListener("scroll", () => { const y = window.scrollY || 0; if (y < 900) cw.style.transform = `translate3d(0, ${y * -0.06}px, 0)`; }, { passive: true });
-  // copiar correo
-  const cp = document.getElementById("copiar");
-  if (cp) cp.addEventListener("click", async () => {
-    const msg = document.getElementById("copiado");
-    try { await navigator.clipboard.writeText(CORREO); msg.textContent = "Correo copiado"; }
-    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("correoTxt")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); msg.textContent = "Correo seleccionado: cópialo con Ctrl+C"; }
-    setTimeout(() => msg.textContent = "", 2500);
-  });
-  // QR solo tiene sentido en computadora
-  if (matchMedia("(max-width: 720px)").matches) document.querySelectorAll(".qr").forEach(q => q.style.display = "none");
-
-  // barra fija del celular: solo aparece cuando ya no se ven los botones del inicio ni el contacto
-  const barra = document.querySelector(".barra-movil");
-  if (barra && "IntersectionObserver" in window) {
-    const vistos = new Set();
-    const vigila = [document.querySelector(".hero a[href='#contacto']").parentElement, document.getElementById("contacto"), document.querySelector("footer")];
-    const bo = new IntersectionObserver(es => {
-      es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target));
-      barra.classList.toggle("ver", vistos.size === 0);
-    });
-    vigila.forEach(el => el && bo.observe(el));
-  } else if (barra) barra.classList.add("ver");
-
-  // aparicion al bajar, escalonada
-  if ("IntersectionObserver" in window && !reduce) {
-    document.documentElement.classList.add("js-reveal");
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const el = e.target; el.classList.add("in"); io.unobserve(el); setTimeout(() => { el.classList.remove("rv", "in"); el.style.removeProperty("--delay"); }, 1300); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    const mark = (sel, stagger) => document.querySelectorAll(sel).forEach((el, i) => {
-      if (el.closest(".hero")) return;
-      el.classList.add("rv");
-      if (stagger) el.style.setProperty("--delay", (i % stagger) * 0.1 + "s");
-      io.observe(el);
-    });
-    mark("section > div > p:first-child, section > p:first-child", 0);
-    mark("section h2", 0);
-    mark("section h2 + p", 0);
-    mark(".lift", 3);
-    mark("section div[style*='flex-wrap: wrap; align-items: center; gap: 12px'] > span", 4);
-    mark("details.faq", 8);
-    mark("#contacto form, #contacto > div > a, #contacto > div > div > a", 3);
-  }
-})();
-document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.href = "mailto:" + CORREO);
-</script>
+<script src="app.js"></script>
 </body>
 </html>
