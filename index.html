@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onlinefreedom · IA y automatización para negocios en Saltillo</title>
-<meta name="description" content="Sitio web, agente de IA en WhatsApp y CRM para tu negocio. Atiende clientes las 24 horas sin vivir pegado al celular. Prueba gratis funcionando en 2 o 3 días.">
+<meta name="description" content="Tu WhatsApp no tiene por qué ser tu segundo trabajo: una IA que atiende 24/7 como si fueras tú, más sitio web y CRM para tu negocio. Prueba gratis funcionando en 2 o 3 días.">
 <meta property="og:title" content="Onlinefreedom · IA y automatización para negocios">
 <meta property="og:description" content="Sitio web, agente de IA en WhatsApp y CRM conectados, hechos a la medida de tu negocio.">
 <meta property="og:type" content="website">
@@ -118,8 +118,9 @@ a[style*="border-radius: 12px"]:hover,a[style*="border-radius: 10px"]:hover,butt
 <div style="flex: 1 1 520px; min-width: 0">
 <p style="margin: 0 0 22px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #22D3A6; background: rgba(34,211,166,0.10); border: 1px solid rgba(34,211,166,0.30); padding: 7px 14px; border-radius: 999px; max-width: 100%; line-height: 1.3">
 <span class="late" style="width: 8px; height: 8px; border-radius: 50%; background: #22D3A6; flex-shrink: 0"></span><span>IA y automatización<span class="solo-pc"> para negocios · Saltillo y todo México</span></span></p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5.4vw, 66px); line-height: 1.04; letter-spacing: -0.03em; color: #FFFFFF">Tu negocio atiende clientes <span style="white-space: nowrap"><span id="rota" class="rota">las 24 horas</span>.</span> <span class="grad">Tú dejas de vivir pegado al celular.</span></h1>
-<p style="margin: 24px 0 0; font-size: 20px; color: #B6C4C0; max-width: 560px">Creo tu sitio web, un agente de IA que responde en WhatsApp y un CRM que ordena tus pedidos y clientes. Todo conectado y hecho a la medida de cómo trabaja tu negocio.</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5.4vw, 66px); line-height: 1.04; letter-spacing: -0.03em; color: #FFFFFF; text-wrap: balance">Tu WhatsApp no tiene por qué <span style="white-space: nowrap">ser tu</span> <span class="grad" style="white-space: nowrap">segundo trabajo.</span></h1>
+<p style="margin: 22px 0 0; font-size: clamp(20px, 2vw, 24px); line-height: 1.4; font-weight: 600; color: #E6EEEC; max-width: 600px">Instala una IA que atiende 24/7 como si fueras tú, y encárgate solo en los momentos clave.</p>
+<p style="margin: 18px 0 0; font-size: 18px; color: #B6C4C0; max-width: 560px">Creo tu sitio web, un agente de IA que responde en WhatsApp y un CRM que ordena tus pedidos y clientes. Todo conectado y hecho a la medida de cómo trabaja tu negocio.</p>
 <div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#contacto" style="background: #22D3A6; color: #06231C; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 12px; font-size: 17px">Quiero mi prueba gratis</a>
 <a href="https://wa.me/529624017470" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25); font-size: 17px">
@@ -638,15 +639,6 @@ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
   if (!reduce) play();
   document.getElementById("replay").addEventListener("click", () => { if (!reduce) play(); });
 
-
-  // palabra que cambia en el titulo
-  const rota = document.getElementById("rota");
-  const frases = ["las 24 horas", "de madrugada", "en domingo", "en tu día libre"];
-  let fi = 0;
-  if (!reduce) setInterval(() => {
-    rota.classList.add("sale");
-    setTimeout(() => { fi = (fi + 1) % frases.length; rota.textContent = frases[fi]; rota.classList.remove("sale"); }, 350);
-  }, 2600);
 
   // contadores de la franja
   const nums = document.querySelectorAll(".num[data-n]");
