@@ -64,39 +64,40 @@
   }
 
   /* ---------- demo de conversación ---------- */
+  // Se reproduce una vez al aparecer y se queda quieta; "Ver de nuevo" la repite.
   const chat = document.getElementById('chat');
+  const again = document.querySelector('.ver-de-nuevo');
   if (chat && !reduceMotion) {
     const messages = Array.from(chat.querySelectorAll('.bubble, .chat-note'));
+    let timers = [];
 
     const play = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      if (again) again.hidden = true;
       messages.forEach((m) => {
-        m.style.transition = 'opacity .45s ease, transform .45s ease';
+        m.style.transition = 'opacity .45s cubic-bezier(.16, 1, .3, 1), transform .45s cubic-bezier(.16, 1, .3, 1)';
         m.style.opacity = '0';
         m.style.transform = 'translateY(6px)';
       });
-
       messages.forEach((m, i) => {
-        setTimeout(() => {
+        timers.push(setTimeout(() => {
           m.style.opacity = '1';
           m.style.transform = 'none';
-        }, 450 + i * 1250);
+        }, 450 + i * 1250));
       });
-
-      const total = 450 + messages.length * 1250 + 5200;
-      setTimeout(play, total);
+      timers.push(setTimeout(() => { if (again) again.hidden = false; }, 450 + messages.length * 1250));
     };
 
-    play();
+    if (again) again.addEventListener('click', play);
 
-    // pausa la animación cuando no está en pantalla (ahorra CPU)
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        ([entry]) => {
-          chat.style.visibility = entry.isIntersecting ? 'visible' : 'hidden';
-        },
-        { threshold: 0.01 }
-      );
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { play(); io.disconnect(); }
+      }, { threshold: 0.3 });
       io.observe(chat);
+    } else {
+      play();
     }
   }
 
@@ -154,7 +155,15 @@
         get('reto') ? `Mayor reto: ${get('reto')}` : null,
       ].filter((line) => line !== null);
 
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+      const boton = form.querySelector('button[type="submit"]');
+      const estado = document.getElementById('form-estado');
+      if (boton) { boton.setAttribute('aria-busy', 'true'); setTimeout(() => boton.removeAttribute('aria-busy'), 2500); }
+      window.open(url, '_blank', 'noopener');
+      if (estado) {
+        estado.innerHTML = 'Listo, tu folio es <b>' + folio + '</b>. Se abrió WhatsApp con tus datos; solo toca enviar. ' +
+          '<a href="' + url + '" target="_blank" rel="noopener">¿No se abrió? Toca aquí.</a>';
+      }
     });
   }
 })();

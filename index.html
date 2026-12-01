@@ -13,19 +13,19 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="noise" aria-hidden="true"></div>
 
-<a class="skip" href="#servicios">Saltar al contenido</a>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="Onlinefreedom, inicio">
       <img class="brand-mark" src="assets/logo.svg" alt="" width="30" height="35">
-      <span class="brand-word">online<em>freedom</em></span>
+      <span class="brand-word" translate="no">online<em>freedom</em></span>
     </a>
 
     <nav class="main-nav" aria-label="Navegación principal">
@@ -54,7 +54,7 @@
   </div>
 </header>
 
-<main>
+<main id="contenido">
 
   <!-- HERO -->
   <section class="hero" id="inicio">
@@ -111,6 +111,8 @@
               <div class="chat-note">Cita guardada en el CRM · aviso enviado al dueño</div>
               <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
             </div>
+
+            <button class="ver-de-nuevo" type="button" hidden>Ver de nuevo</button>
 
             <div class="chat-input" aria-hidden="true">
               <span>Escribe un mensaje…</span><span class="send">➤</span>
@@ -530,9 +532,9 @@
         <h3>Cuéntame de tu negocio</h3>
         <p class="form-note">Al enviar se abre WhatsApp con tus datos ya escritos, listos para mandar.</p>
 
-        <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
-        <label>Tu WhatsApp<input name="whatsapp" inputmode="tel" autocomplete="tel" required placeholder="962 000 0000"></label>
-        <label>Correo (opcional)<input name="correo" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
+        <label>Nombre<input name="nombre" autocomplete="name" autocapitalize="words" required placeholder="Ej. Ana López"></label>
+        <label>Tu WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej. 844 123 4567"></label>
+        <label>Correo (opcional)<input name="correo" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tu@correo.com"></label>
         <label>Tipo de negocio
           <select name="giro">
             <option value="">Elige una opción</option>
@@ -550,6 +552,7 @@
         <label class="check"><input type="checkbox" required> Acepto el <a href="#aviso">aviso de privacidad</a></label>
 
         <button class="btn btn-light full" type="submit">Enviar por WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="form-estado" id="form-estado" role="status" aria-live="polite"></p>
         <p class="form-fine">Tus datos solo se usan para responderte. No los comparto con nadie.</p>
       </form>
     </div>
@@ -562,7 +565,7 @@
     <div>
       <a class="brand" href="#top" aria-label="Onlinefreedom">
         <img class="brand-mark" src="assets/logo.svg" alt="" width="27" height="31">
-        <span class="brand-word">online<em>freedom</em></span>
+        <span class="brand-word" translate="no">online<em>freedom</em></span>
       </a>
       <p class="footer-tag">IA y automatización para negocios · Saltillo, Coahuila</p>
     </div>
