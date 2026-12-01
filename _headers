@@ -1,3 +1,6 @@
 /conozcamos-su-negocio.pdf
   X-Robots-Tag: noindex
   Content-Type: application/pdf
+
+/alternativa*
+  X-Robots-Tag: noindex
