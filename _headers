@@ -4,3 +4,6 @@
 
 /alternativa*
   X-Robots-Tag: noindex
+
+/nueva*
+  X-Robots-Tag: noindex
