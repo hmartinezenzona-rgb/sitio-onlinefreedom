@@ -40,67 +40,42 @@
   <!-- PORTADA -->
   <section class="portada">
     <div class="brillo" aria-hidden="true"></div>
-    <div class="wrap portada-in">
-      <a class="aviso-top aparece" href="#caso">Lo uso en mis propios negocios <span aria-hidden="true">→</span></a>
-      <h1 class="aparece">Tu WhatsApp no tiene por qué ser tu segundo trabajo.</h1>
-      <p class="lead aparece">Instala una IA que atiende 24/7 como si fueras tú, y encárgate solo en los momentos clave. Con sitio web y CRM conectados, hechos a la medida de tu negocio.</p>
-      <div class="ctas aparece">
-        <a class="btn btn-blanco" href="#contacto">Quiero mi prueba gratis</a>
-        <a class="btn btn-ghost" data-msg="Hola, quiero probar el agente de demostración." href="https://wa.me/529624017470">Escribirle al agente <span class="tecla" aria-hidden="true">↗</span></a>
+    <div class="wrap portada-grid">
+      <div class="portada-txt">
+        <a class="aviso-top aparece" href="#caso">Lo uso en mis propios negocios <span aria-hidden="true">→</span></a>
+        <h1 class="aparece">Tu WhatsApp no tiene por qué ser tu segundo trabajo.</h1>
+        <p class="lead aparece">Instala una IA que atiende 24/7 como si fueras tú, y encárgate solo en los momentos clave. Con sitio web y CRM conectados, hechos a la medida de tu negocio.</p>
+        <div class="ctas aparece">
+          <a class="btn btn-blanco" href="#contacto">Quiero mi prueba gratis</a>
+          <a class="btn btn-ghost" data-msg="Hola, quiero probar el agente de demostración." href="https://wa.me/529624017470">Escribirle al agente <span class="tecla" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <!-- Demo: el chat del cliente y lo que cae en el CRM, en una sola tarjeta -->
+      <div class="demo aparece" id="escena" aria-label="Ejemplo: a las 11:47 de la noche un cliente pide dos charolas por WhatsApp, el agente las aparta y el encargo queda en el CRM">
+        <div class="demo-top" aria-hidden="true">
+          <span class="ava">CA</span>
+          <span><b>Cocina La Abuela</b><small>en línea</small></span>
+          <span class="hora">11:47 p. m.</span>
+        </div>
+        <div class="demo-chat" aria-hidden="true">
+          <p class="m c" data-paso="0">Buenas noches, ¿qué hay para el sábado?</p>
+          <p class="m a" data-paso="1">Chuleta encebollada con arroz, potaje y tostones. <b>$200</b> la charola.</p>
+          <p class="m c" data-paso="2">Apártame 2 a nombre de Ana porfa</p>
+          <p class="m a" data-paso="3">Listo, Ana. Le aparto <b>2 charolas</b> para el <b>sábado</b>. Total <b>$400</b>.</p>
+        </div>
+        <div class="demo-crm" data-paso="4" aria-hidden="true">
+          <p class="demo-etiqueta"><span class="punto"></span>En tu CRM · Nuevo encargo</p>
+          <div class="demo-tarjeta">
+            <span class="ava chica">AL</span>
+            <span class="demo-que"><b>2 charolas · Ana</b><span>Sábado · Pidió por WhatsApp</span></span>
+            <span class="demo-total">$400</span>
+          </div>
+          <p class="demo-aviso" data-paso="5">Te avisé al celular</p>
+        </div>
       </div>
     </div>
-
-    <!-- Producto: CRM con el chat encima -->
     <div class="wrap">
-      <div class="escena aparece" id="escena" aria-label="Ejemplo: a las 11:47 de la noche un cliente pide dos charolas por WhatsApp, el agente las aparta y el encargo aparece en el CRM">
-        <div class="ventana" aria-hidden="true">
-          <div class="ventana-barra">
-            <span class="puntos"><i></i><i></i><i></i></span>
-            <span class="ventana-titulo">Encargos</span>
-            <span class="ventana-vista"><b>Tablero</b><span>Tabla</span></span>
-          </div>
-          <div class="ventana-cuerpo">
-            <aside class="lado">
-              <p class="lado-negocio"><span>C</span>Cocina La Abuela</p>
-              <p class="lado-item activo"><i style="color:#F2994A"></i>Encargos</p>
-              <p class="lado-item"><i style="color:#5E9BFF"></i>Mensajes <em>3</em></p>
-              <p class="lado-item"><i style="color:#4CC38A"></i>Qué cocinar</p>
-              <p class="lado-item"><i style="color:#E879A6"></i>Menú</p>
-              <p class="lado-item"><i style="color:#A78BFA"></i>Clientes</p>
-            </aside>
-            <div class="tablero">
-              <div class="col">
-                <p class="col-t"><i style="background:#5E9BFF"></i>Nuevo encargo <span id="cuenta">2</span></p>
-                <div class="tarjeta nueva" data-paso="4"><b>2 charolas · Ana</b><span>Sábado · $400</span><em>WhatsApp</em></div>
-                <div class="tarjeta"><b>1 charola · Luis</b><span>Viernes · $200</span><em class="web">Página</em></div>
-                <div class="tarjeta"><b>3 charolas · Rosa</b><span>Sábado · $600</span><em>WhatsApp</em></div>
-              </div>
-              <div class="col">
-                <p class="col-t"><i style="background:#F2C94C"></i>Pagó anticipo <span>2</span></p>
-                <div class="tarjeta"><b>2 charolas · Pedro</b><span>Viernes · $400</span><em>WhatsApp</em></div>
-                <div class="tarjeta"><b>4 charolas · Oficina</b><span>Jueves · $800</span><em class="web">Página</em></div>
-              </div>
-              <div class="col ancho-solo">
-                <p class="col-t"><i style="background:#4CC38A"></i>Entregado <span>8</span></p>
-                <div class="tarjeta tenue"><b>1 charola · Marta</b><span>Miércoles · $200</span></div>
-                <div class="tarjeta tenue"><b>2 charolas · Jorge</b><span>Miércoles · $400</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="chat" aria-hidden="true">
-          <div class="chat-top"><span class="ava">CA</span><span><b>Cocina La Abuela</b><small>en línea</small></span><span class="hora">11:47 p. m.</span></div>
-          <div class="chat-cuerpo">
-            <p class="m c" data-paso="0">Buenas noches, ¿qué hay para el sábado?</p>
-            <p class="m a" data-paso="1">Chuleta encebollada con arroz, potaje y tostones. <b>$200</b> la charola.</p>
-            <p class="m c" data-paso="2">Apártame 2 a nombre de Ana porfa</p>
-            <p class="m a" data-paso="3">Listo, Ana. Le aparto <b>2 charolas</b> para el <b>sábado</b>. Total <b>$400</b>.</p>
-          </div>
-        </div>
-
-        <div class="toast" data-paso="5" aria-hidden="true"><b>Nuevo encargo</b><span>Ana · 2 charolas para el sábado</span></div>
-      </div>
       <p class="nota-escena">Ejemplo con un negocio de comida. Funciona igual con citas, cotizaciones o pedidos. <button class="otra-vez" type="button" hidden>Ver de nuevo</button></p>
     </div>
   </section>
