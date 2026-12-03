@@ -1114,3 +1114,21 @@ input, textarea { caret-color: var(--lavender); }
 }
 .ver-de-nuevo:hover { color: var(--text); border-color: rgba(197, 174, 255, .4); }
 .ver-de-nuevo[hidden] { display: none; }
+
+/* ===== Chat simulado completo en celular (2-dic-2026) ===== */
+.phone .bubble, .phone .chat-note { text-align: left; }
+@media (max-width: 640px) {
+  .phone { width: 100%; max-width: 340px; padding: 8px; border-radius: 36px; }
+  .phone-screen { border-radius: 29px; }
+  .phone-notch { top: 14px; width: 80px; height: 20px; }
+  .chat-top { padding: 34px 14px 9px; }
+  .chat-body { min-height: 0; gap: 7px; padding: 12px 12px 8px; }
+  .bubble { font-size: 13px; padding: 8px 11px; }
+  .chat-input { display: none; }
+  .chat-body { padding-bottom: 10px; }
+  .typing { display: none; }
+  .chat-top { padding: 30px 12px 8px; }
+  .avatar { width: 30px; height: 30px; }
+  .bubble { font-size: 12.8px; line-height: 1.4; }
+  .ver-de-nuevo { margin: 0 auto 10px; }
+}
